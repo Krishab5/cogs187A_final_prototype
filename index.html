@@ -1,0 +1,2323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regal booking flow prototypes (student concept)</title>
+<link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+.rg{--o:#FF6900;--g:#B2B2B2;--c:#323232;--jade:#2BB673;--gold:#FFA300;--blue:#00ACD0;--violet:#8C32FF;position:relative;width:390px;height:844px;overflow:hidden;background:#000;color:#fff;font-family:'Exo',Verdana,sans-serif;font-size:15px;line-height:1.4;display:flex;flex-direction:column;box-sizing:border-box;border-radius:34px}
+.rg *,.rg *::before,.rg *::after{box-sizing:border-box}
+.rg button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;margin:0;-webkit-tap-highlight-color:transparent}
+.rg button:focus-visible,.rg input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.rg h1,.rg h2,.rg h3,.rg p{margin:0}
+.rg-screen{flex:1;min-height:0;display:flex;flex-direction:column}
+.rg-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#B2B2B2 #000}
+.rg-pad{padding:0 16px 24px}
+.rg-top{display:flex;align-items:center;gap:8px;padding:8px 12px 0 4px;min-height:52px;flex:none}
+.rg-top .rg-grow{flex:1}
+.rg-ic{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:transparent;border:0;color:#fff;flex:none;padding:0}
+.rg-h1{font-size:22px;line-height:28px;font-weight:700}
+.rg-h2{font-size:18px;line-height:24px;font-weight:600}
+.rg-meta{font-size:14px;line-height:20px;color:#B2B2B2}
+.rg-sub{font-size:15px;line-height:22px;font-weight:600;margin-top:4px}
+.rg-small{font-size:14px;line-height:20px}
+.rg-gray{color:#B2B2B2}
+.rg-btn{min-height:48px;padding:0 18px;border-radius:8px;border:2px solid #FF6900;background:#FF6900;color:#000 !important;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;flex:1}
+.rg-btn.sec{background:#000;border-color:#fff;color:#fff !important}
+.rg-btn:disabled{background:#323232;border-color:#323232;color:#B2B2B2 !important;cursor:not-allowed}
+.rg-btn.pay{background:#000;border-color:#fff;color:#fff !important;width:100%;flex:none}
+.rg-link{background:transparent;border:0;color:#FF6900 !important;font-weight:600;text-decoration:underline;min-height:44px;padding:0 4px;text-align:left}
+.rg-card{background:#323232;border-radius:12px;padding:16px}
+.rg-prog{display:flex;padding:6px 8px 0;border-bottom:1px solid #323232;flex:none;background:#000}
+.rg-prog.over{position:relative;z-index:25}
+.rg-step{flex:1;min-width:0;min-height:60px;background:transparent;border:0;padding:6px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff}
+.rg-circrow{display:flex;align-items:center;width:100%}
+.rg-con{flex:1;height:2px;background:#B2B2B2}
+.rg-con.on{background:#FF6900}
+.rg-con.none{background:transparent}
+.rg-circ{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;border:2px solid #B2B2B2;color:#B2B2B2;background:#000;flex:none}
+.rg-step.done .rg-circ{border-color:#FF6900;color:#FF6900}
+.rg-step.ahead .rg-circ{border-color:#FF6900;color:#FF6900}
+.rg-step.cur .rg-circ{background:#FF6900;border-color:#FF6900;color:#000}
+.rg-step.future .rg-circ{border-style:dashed}
+.rg-slab{font-size:12px;line-height:14px;font-weight:600;text-align:center}
+.rg-step.future .rg-slab{color:#B2B2B2;font-weight:500}
+.rg-step.cur .rg-slab{font-weight:700}
+.rg-step:disabled{cursor:not-allowed}
+.rg-chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 12px;scrollbar-width:none}
+.rg-chip{min-height:44px;min-width:64px;padding:0 14px;border-radius:8px;border:2px solid #B2B2B2;background:#000;color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;flex:none}
+.rg-chip.on{background:#FF6900;border-color:#FF6900;color:#000 !important;font-weight:700}
+.rg-toggle{min-height:44px;padding:0 4px 0 8px;background:transparent;border:0;color:#fff;font-weight:600;font-size:14px;line-height:18px;display:flex;align-items:center;gap:8px}
+.rg-track{width:38px;height:22px;border-radius:11px;border:2px solid #B2B2B2;background:#000;display:flex;align-items:center;justify-content:flex-start;padding:0 2px;flex:none}
+.rg-knob{width:14px;height:14px;border-radius:50%;background:#B2B2B2}
+.rg-toggle.on .rg-track{background:#FF6900;border-color:#FF6900;justify-content:flex-end}
+.rg-toggle.on .rg-knob{background:#000}
+.rg-tcard{background:#323232;border-radius:12px;margin-bottom:12px;overflow:hidden}
+.rg-thead{display:flex;align-items:center;gap:4px;padding:4px 4px 4px 0}
+.rg-thead-main{flex:1;min-width:0;min-height:64px;background:transparent;border:0;text-align:left;padding:8px 8px 8px 16px;display:flex;flex-direction:column;justify-content:center}
+.rg-tname{font-size:16px;line-height:20px;font-weight:700}
+.rg-tmeta{font-size:14px;line-height:20px;color:#B2B2B2}
+.rg-cmpbtn{min-height:44px;padding:0 10px;border-radius:8px;border:2px solid #FF6900;background:#000;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px;flex:none;max-width:132px;text-align:left;line-height:16px}
+.rg-cmpbtn.added{background:#2BB673;border-color:#2BB673;color:#000 !important}
+.rg-cmpbtn.full{border-color:#B2B2B2;color:#B2B2B2 !important;font-weight:600}
+.rg-tbody{padding:0 16px 14px}
+.rg-fmtname{font-size:14px;line-height:20px;font-weight:600;color:#B2B2B2;margin:6px 0 6px}
+.rg-pills{display:flex;flex-wrap:wrap;gap:8px}
+.rg-time{min-height:44px;min-width:84px;padding:0 12px;border-radius:8px;border:2px solid #B2B2B2;background:#000;color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}
+.rg-time.on{background:#FF6900;border-color:#FF6900;color:#000 !important;font-weight:700}
+.rg-time.dim{border-style:dashed;color:#B2B2B2 !important}
+.rg-bar{flex:none;margin:0;padding:8px 16px;border-top:1px solid #323232;background:#000}
+.rg-barbtn{width:100%;min-height:52px;border-radius:10px;border:2px solid #FF6900;background:#323232;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.rg-cnt{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;border-radius:13px;background:#FF6900;color:#000;font-size:14px;font-weight:700;margin-left:6px;padding:0 6px}
+.rg-empty{background:#323232;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px;margin-bottom:12px}
+.rg-tag{display:inline-flex;align-items:center;font-size:12px;line-height:16px;font-weight:700;padding:3px 8px;border-radius:4px}
+.rg-tag.t-low{background:#2BB673;color:#000}
+.rg-tag.t-prem{background:#8C32FF;color:#fff}
+.rg-tag.t-rec{background:#00ACD0;color:#000}
+.rg-scrim{position:absolute;left:0;right:0;top:0;bottom:0;background:rgba(0,0,0,.7);z-index:20}
+.rg-sheet{position:absolute;left:0;right:0;bottom:0;max-height:90%;background:#323232;border-radius:20px 20px 0 0;z-index:30;display:flex;flex-direction:column;animation:rg-up .28s ease-out}
+@keyframes rg-up{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.rg-sheet{animation:none}}
+.rg-sheet.cmp{max-height:calc(100% - 76px)}
+.rg-sh-head{display:flex;align-items:flex-start;justify-content:space-between;padding:16px 8px 8px 20px;flex:none}
+.rg-sh-body{flex:1;min-height:0;overflow-y:auto;padding:4px 16px 8px;display:flex;flex-direction:column;gap:10px}
+.rg-sh-foot{flex:none;padding:8px 16px 20px;display:flex;flex-direction:column;gap:8px}
+.rg-ccard{background:#000;border:2px solid #000;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.rg-ccard.on{border-color:#FF6900}
+.rg-crow{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.rg-ctitle{font-size:17px;line-height:22px;font-weight:700}
+.rg-cprice{font-size:20px;line-height:24px;font-weight:700}
+.rg-tags{display:flex;gap:6px;flex-wrap:wrap}
+.rg-cact{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rg-csel{min-height:44px;min-width:112px;padding:0 14px;border-radius:8px;border:2px solid #fff;background:#000;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px}
+.rg-csel.on{background:#FF6900;border-color:#FF6900;color:#000 !important}
+.rg-seats-saved{display:flex;align-items:center;gap:6px;font-size:14px;line-height:20px;font-weight:600;color:#2BB673}
+.rg-foot{font-size:14px;line-height:20px;color:#B2B2B2}
+.rg-warn{display:flex;gap:8px;align-items:flex-start;background:#000;border:2px solid #FFA300;border-radius:10px;padding:10px 12px;font-size:14px;line-height:20px}
+.rg-info{display:flex;gap:8px;align-items:flex-start;background:#000;border:2px solid #2BB673;border-radius:10px;padding:10px 12px;font-size:14px;line-height:20px}
+.rg-screenlab{text-align:center;font-size:14px;color:#B2B2B2;margin-top:-4px}
+.rg-map{display:flex;flex-direction:column;align-items:center;gap:0;padding:0 6px}
+.rg-seatrow{display:flex;align-items:center}
+.rg-rowlab{width:18px;text-align:center;font-size:14px;font-weight:700;color:#B2B2B2;flex:none}
+.rg-aisle{width:8px;flex:none}
+.rg-seat{width:44px;height:44px;background:transparent;border:0;padding:0;display:flex;align-items:center;justify-content:center}
+.rg-seat span{width:34px;height:32px;border-radius:6px 6px 4px 4px;border:2px solid #B2B2B2;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;background:#000}
+.rg-seat.acc span{border-color:#00ACD0}
+.rg-seat.sel span{background:#FF6900;border-color:#FF6900;color:#000}
+.rg-seat.taken span{background:#323232;border-color:#323232;color:#B2B2B2}
+.rg-seat:disabled{cursor:not-allowed}
+.rg-legend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;padding:6px 8px 4px}
+.rg-lg{display:flex;align-items:center;gap:6px;font-size:14px;line-height:18px;color:#fff}
+.rg-lgbox{width:22px;height:20px;border-radius:4px;border:2px solid #B2B2B2;display:flex;align-items:center;justify-content:center;background:#000}
+.rg-lgbox.sel{background:#FF6900;border-color:#FF6900;color:#000}
+.rg-lgbox.taken{background:#323232;border-color:#323232;color:#B2B2B2}
+.rg-lgbox.acc{border-color:#00ACD0}
+.rg-count{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px 6px}
+.rg-price{margin:12px 16px 4px;background:#323232;border-radius:12px;padding:8px 16px 14px}
+.rg-prow{display:flex;align-items:center;justify-content:space-between;min-height:48px;gap:8px}
+.rg-ptype{font-weight:700;font-size:16px}
+.rg-pamt{font-size:14px;color:#B2B2B2}
+.rg-stepper{display:flex;align-items:center;gap:4px}
+.rg-sbtn{width:44px;height:44px;border-radius:8px;border:2px solid #B2B2B2;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;padding:0}
+.rg-sbtn:disabled{border-color:#323232;color:#B2B2B2;opacity:.6;cursor:not-allowed}
+.rg-snum{min-width:28px;text-align:center;font-size:18px;font-weight:700}
+.rg-divider{height:1px;background:#B2B2B2;opacity:.5;margin:8px 0}
+.rg-line{display:flex;justify-content:space-between;font-size:14px;line-height:22px;gap:8px}
+.rg-total{display:flex;justify-content:space-between;font-size:18px;line-height:26px;font-weight:700;margin-top:4px}
+.rg-helper{font-size:14px;line-height:20px;color:#B2B2B2;text-align:center}
+.rg-footbtns{display:flex;gap:10px}
+.rg-sumcard{background:#323232;border-radius:12px;padding:14px 16px;margin:4px 16px 0;border:2px solid #323232}
+.rg-sumcard.saved{border-color:#2BB673}
+.rg-sumtitle{font-size:20px;line-height:26px;font-weight:700}
+.rg-saved{display:flex;align-items:center;gap:6px;margin-top:6px;color:#2BB673;font-weight:700;font-size:14px}
+.rg-others{background:#323232;border-radius:12px;margin:12px 16px 0;padding:12px 12px 8px;max-height:244px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#B2B2B2 #323232}
+.rg-orow{display:flex;align-items:center;gap:8px;min-height:56px;padding:4px 0}
+.rg-orow + .rg-orow{border-top:1px solid #000}
+.rg-otxt{flex:1;min-width:0}
+.rg-otime{font-size:15px;line-height:20px;font-weight:700}
+.rg-oth{font-size:14px;line-height:18px;color:#B2B2B2}
+.rg-diff{display:inline-flex;align-items:center;gap:4px;font-size:14px;line-height:16px;font-weight:700;padding:4px 8px;border-radius:6px;white-space:nowrap}
+.rg-diff.less{background:#2BB673;color:#000}
+.rg-diff.more{background:#000;color:#fff;border:1px solid #B2B2B2}
+.rg-swbtn{min-height:44px;min-width:64px;padding:0 12px;border-radius:8px;border:2px solid #fff;background:#000;color:#fff;font-weight:700;font-size:14px}
+.rg-lowest{display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px;font-weight:600;padding:6px 0 8px;color:#2BB673}
+.rg-swcard{border-radius:12px;padding:12px 14px;background:#000;border:2px solid #B2B2B2}
+.rg-swcard.new{border-color:#FF6900}
+.rg-swlab{font-size:14px;font-weight:700;color:#B2B2B2;line-height:18px}
+.rg-swrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.rg-swt{font-size:17px;font-weight:700;line-height:22px}
+.rg-swp{font-size:20px;font-weight:700}
+.rg-field{display:flex;flex-direction:column;gap:6px}
+.rg-label{font-size:14px;font-weight:600;line-height:20px}
+.rg-input{min-height:48px;border-radius:8px;border:2px solid #B2B2B2;background:#000;color:#fff;padding:0 12px;font-family:inherit;font-size:16px;width:100%}
+.rg-rowbtn{width:100%;min-height:56px;background:#323232;border:0;border-radius:12px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px;font-weight:600}
+.rg-timer{display:flex;align-items:center;gap:8px;background:#000;border:2px solid #FFA300;border-radius:10px;padding:10px 12px;font-size:15px;font-weight:700}
+.rg-stack{display:flex;flex-direction:column;gap:12px}
+.rg-brand{font-size:22px;font-weight:700;line-height:28px}
+.rg-hometop{display:flex;align-items:center;justify-content:space-between;padding:12px 8px 4px 16px;min-height:60px}
+.rg-sec{padding:12px 0 0}
+.rg-sec > .rg-h2{padding:0 16px 10px}
+.rg-carousel{display:flex;gap:12px;overflow-x:auto;padding:0 16px 8px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rg-pcard{flex:none;width:150px;background:transparent;border:0;padding:0;text-align:left;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;color:#fff}
+.rg-poster{width:100%;aspect-ratio:2/3;border-radius:10px;display:flex;align-items:flex-end;overflow:hidden}
+.rg-ptitle{display:block;width:100%;background:#000;color:#fff;font-size:14px;line-height:18px;font-weight:700;padding:8px 8px 8px}
+.rg-ptt{font-size:14px;line-height:18px;font-weight:600}
+.rg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;padding:4px 16px 24px}
+.rg-grid .rg-pcard{width:auto}
+.rg-nav{flex:none;display:flex;border-top:1px solid #323232;background:#000}
+.rg-nbtn{flex:1;min-height:60px;background:transparent;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;line-height:16px;font-weight:600;color:#fff;padding:4px 0}
+.rg-nbtn.on{color:#FF6900 !important}
+.rg-deal{display:flex;flex-direction:column;gap:10px;background:#323232;border-radius:12px;padding:16px;margin:0 16px 12px}
+.rg-dealtop{height:6px;border-radius:3px;background:linear-gradient(51.5deg,#FF6900,#FFA300)}
+.rg-toast{position:absolute;left:12px;right:12px;top:10px;z-index:50;background:#fff;color:#000;border-radius:10px;padding:10px 12px;font-size:14px;line-height:20px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rg-toast button{background:transparent;border:0;color:#D14900 !important;font-weight:700;text-decoration:underline;min-height:44px;padding:0 6px}
+.rg-modal{position:absolute;left:16px;right:16px;top:50%;transform:translateY(-50%);z-index:40;background:#323232;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;border:2px solid #FFA300}
+.rg-qr{display:grid;grid-template-columns:repeat(21,6px);grid-auto-rows:6px;background:#fff;padding:8px;width:142px;margin:0 auto}
+.rg-qc{width:6px;height:6px;background:#fff}
+.rg-qc.b{background:#000}
+.rg-frow{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:60px;padding:4px 0}
+.rg-frow + .rg-frow{border-top:1px solid #000}
+.rg-hero{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:8px 0 4px}
+.rg-checkbig{width:56px;height:56px;border-radius:50%;background:#2BB673;color:#000;display:flex;align-items:center;justify-content:center}
+
+.pa-root{width:450px;height:900px;box-sizing:border-box;background:#E6E6E6;display:flex;align-items:center;justify-content:center;padding:14px 16px;font-family:'Exo',Verdana,sans-serif}
+.pa-phone{flex:none;width:418px;height:872px;padding:14px;border-radius:50px;background:#111;box-shadow:0 18px 40px rgba(0,0,0,.28);box-sizing:border-box}
+
+
+html,body{margin:0;min-height:100%;background:#E6E6E6;font-family:'Exo',Verdana,sans-serif;color:#111}
+*{box-sizing:border-box}
+.top{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 12px 8px;text-align:center}
+.tag{margin:0;font-size:14px;line-height:20px;font-weight:600;border:2px solid #111;border-radius:6px;padding:4px 10px;background:#fff}
+.sw{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.sw button{font-family:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 14px;border-radius:8px;border:2px solid #111;background:#fff;color:#111;cursor:pointer}
+.sw button[aria-pressed="true"]{background:#111;color:#fff}
+.sw button:focus-visible{outline:3px solid #D14900;outline-offset:2px}
+.hint{margin:0;font-size:14px;line-height:20px;max-width:560px;color:#222}
+.stage{display:flex;justify-content:center;padding:0 0 16px}
+.box{position:relative;overflow:hidden}
+.mount{width:450px;height:900px;transform-origin:0 0}
+.pa-root{background:transparent !important}
+[hidden]{display:none !important}
+
+</style>
+</head>
+<body>
+<header class="top" id="top"><p class="tag">Student concept prototype, not affiliated with Regal</p><div class="sw" id="sw" role="group" aria-label="Choose a prototype"><button id="bA" type="button" aria-pressed="true">Prototype A: Compare Mode</button><button id="bB" type="button" aria-pressed="false">Prototype B: Alternative Recommendations</button></div><p class="hint" id="hint"></p></header>
+<main class="stage"><div class="box" id="boxA"><div class="mount" id="mountA"></div></div><div class="box" id="boxB" hidden><div class="mount" id="mountB"></div></div></main>
+<script type="text/template" id="tplA">
+<div class="pa-root">
+<div class="pa-phone">
+<div class="rg">
+
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+<div class="rg-toast" data-key="toast" role="status"><span>{{toastText}}</span><sc-if value="{{hasToastAct}}" hint-placeholder-val="{{ false }}"><button onClick="{{toastActGo}}">{{toastActLabel}}</button></sc-if></div>
+</sc-if>
+
+<sc-if value="{{showProgress}}" hint-placeholder-val="{{ true }}">
+<nav data-key="prog" class="rg-prog {{progCls}}" aria-label="Booking progress">
+<sc-for list="{{steps}}" as="st" hint-placeholder-count="4">
+<button class="rg-step {{st.cls}}" onClick="{{st.tap}}" disabled="{{st.disabled}}" aria-current="{{st.ariaCur}}" aria-label="{{st.aria}}">
+<span class="rg-circrow"><span class="rg-con {{st.lcls}}"></span><span class="rg-circ"><sc-if value="{{st.isDone}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M4 12.5l5 5L20 6.5"></path></svg></sc-if><sc-if value="{{st.isNum}}" hint-placeholder-val="{{ true }}">{{st.n}}</sc-if></span><span class="rg-con {{st.rcls}}"></span></span>
+<span class="rg-slab">{{st.label}}</span>
+</button>
+</sc-for>
+</nav>
+</sc-if>
+
+
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ false }}">
+<div class="rg-screen" data-key="home">
+<div class="rg-scroll">
+<div class="rg-hometop"><h1 class="rg-brand">Regal Cinemas</h1><button class="rg-link" onClick="{{signIn}}">Sign in</button></div>
+<section class="rg-sec">
+<h2 class="rg-h2">Now playing</h2>
+<div class="rg-carousel">
+<sc-for list="{{movies}}" as="m" hint-placeholder-count="6">
+<button class="rg-pcard" onClick="{{m.pick}}" aria-label="{{m.aria}}"><span class="rg-poster" style="background:{{m.grad}}"><span class="rg-ptitle">{{m.title}}</span></span><span class="rg-meta">{{m.meta}}</span></button>
+</sc-for>
+</div>
+</section>
+<section class="rg-sec">
+<h2 class="rg-h2">Deals</h2>
+<div class="rg-deal"><div class="rg-dealtop"></div><h3 class="rg-h2">Student discount</h3><p class="rg-small rg-gray">Show a valid student ID at the box office for student pricing.</p><button class="rg-btn sec" onClick="{{goPromos}}">View promos</button></div>
+<div class="rg-deal"><div class="rg-dealtop"></div><h3 class="rg-h2">Tuesday value day</h3><p class="rg-small rg-gray">Lower prices on select Tuesday showtimes.</p><button class="rg-btn sec" onClick="{{goPromos}}">View promos</button></div>
+</section>
+</div>
+<nav class="rg-nav" aria-label="Main"><sc-for list="{{navItems}}" as="nv" hint-placeholder-count="5"><button class="rg-nbtn {{nv.cls}}" onClick="{{nv.go}}" aria-current="{{nv.ariaCur}}"><sc-if value="{{nv.isTh}}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M3 10l9-6 9 6v10H3z"></path><path d="M9 20v-6h6v6"></path></svg></sc-if><sc-if value="{{nv.isMov}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M3 5h18v14H3z"></path><path d="M7 5v14"></path><path d="M17 5v14"></path><path d="M3 9.5h4"></path><path d="M17 9.5h4"></path><path d="M3 14.5h4"></path><path d="M17 14.5h4"></path></svg></sc-if><sc-if value="{{nv.isRew}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.3l1.1-6.2L3 9.7l6.2-.9z"></path></svg></sc-if><sc-if value="{{nv.isPro}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M3 12V4h8l10 10-8 8z"></path><path d="M7.5 8.5v.5"></path></svg></sc-if><sc-if value="{{nv.isMore}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M4 12h3"></path><path d="M10.5 12h3"></path><path d="M17 12h3"></path></svg></sc-if><span>{{nv.label}}</span></button></sc-for></nav>
+</div>
+</sc-if>
+
+
+<sc-if value="{{isMovies}}" hint-placeholder-val="{{ false }}">
+<div class="rg-screen" data-key="movies">
+<div class="rg-top"><button class="rg-ic" onClick="{{back}}" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M20 12H5"></path><path d="M11 5l-7 7 7 7"></path></svg></button><h1 class="rg-h1 rg-grow">Pick a movie</h1></div>
+<div class="rg-scroll">
+<div class="rg-grid">
+<sc-for list="{{movies}}" as="m" hint-placeholder-count="6">
+<button class="rg-pcard" onClick="{{m.pick}}" aria-label="{{m.aria}}"><span class="rg-poster" style="background:{{m.grad}}"><span class="rg-ptitle">{{m.title}}</span></span><span class="rg-meta">{{m.meta}}</span><sc-if value="{{m.chosen}}" hint-placeholder-val="{{ false }}"><span class="rg-tag t-low">Selected</span></sc-if></button>
+</sc-for>
+</div>
+</div>
+<nav class="rg-nav" aria-label="Main"><sc-for list="{{navItems}}" as="nv" hint-placeholder-count="5"><button class="rg-nbtn {{nv.cls}}" onClick="{{nv.go}}" aria-current="{{nv.ariaCur}}"><sc-if value="{{nv.isTh}}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M3 10l9-6 9 6v10H3z"></path><path d="M9 20v-6h6v6"></path></svg></sc-if><sc-if value="{{nv.isMov}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M3 5h18v14H3z"></path><path d="M7 5v14"></path><path d="M17 5v14"></path><path d="M3 9.5h4"></path><path d="M17 9.5h4"></path><path d="M3 14.5h4"></path><path d="M17 14.5h4"></path></svg></sc-if><sc-if value="{{nv.isRew}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.3l1.1-6.2L3 9.7l6.2-.9z"></path></svg></sc-if><sc-if value="{{nv.isPro}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M3 12V4h8l10 10-8 8z"></path><path d="M7.5 8.5v.5"></path></svg></sc-if><sc-if value="{{nv.isMore}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M4 12h3"></path><path d="M10.5 12h3"></path><path d="M17 12h3"></path></svg></sc-if><span>{{nv.label}}</span></button></sc-for></nav>
+</div>
+</sc-if>
+
+
+<sc-if value="{{isTime}}" hint-placeholder-val="{{ false }}">
+<div class="rg-screen" data-key="time">
+<div class="rg-top"><button class="rg-ic" onClick="{{back}}" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M20 12H5"></path><path d="M11 5l-7 7 7 7"></path></svg></button><span class="rg-grow"></span>
+
+<button class="rg-toggle {{toggleCls}}" role="switch" aria-checked="{{compareOn}}" onClick="{{toggleCompare}}"><span>{{compareLabel}}</span><span class="rg-track"><span class="rg-knob"></span></span></button>
+
+</div>
+<div class="rg-scroll">
+<div class="rg-pad">
+<h1 class="rg-h1">{{movieTitle}}</h1>
+<p class="rg-meta">{{movieMeta}}</p>
+<p class="rg-sub">{{dateLabel}} | All formats</p>
+<div class="rg-chips" role="group" aria-label="Date">
+<sc-for list="{{dates}}" as="d" hint-placeholder-count="7">
+<button class="rg-chip {{d.cls}}" onClick="{{d.pick}}" aria-pressed="{{d.on}}"><sc-if value="{{d.on}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M4 12.5l5 5L20 6.5"></path></svg></sc-if>{{d.label}}</button>
+</sc-for>
+</div>
+<sc-if value="{{noToday}}" hint-placeholder-val="{{ false }}">
+<div class="rg-empty"><h2 class="rg-h2">No more showings today</h2><p class="rg-small rg-gray">All of today's showings for this movie have started. Next up: {{nextDateLabel}}.</p><button class="rg-btn" onClick="{{showNext}}">See {{nextDateLabel}} showings</button></div>
+</sc-if>
+<sc-for list="{{theaters}}" as="th" hint-placeholder-count="4">
+<div class="rg-tcard">
+<div class="rg-thead">
+<button class="rg-thead-main" onClick="{{th.toggle}}" aria-expanded="{{th.expanded}}"><span class="rg-tname">{{th.name}}</span><span class="rg-tmeta">{{th.dist}} | {{th.formatsText}}</span></button>
+
+<sc-if value="{{th.showCmp}}" hint-placeholder-val="{{ false }}"><button class="rg-cmpbtn {{th.cmpCls}}" onClick="{{th.cmpTap}}" aria-label="{{th.cmpAria}}"><sc-if value="{{th.cmpAdded}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M4 12.5l5 5L20 6.5"></path></svg></sc-if><sc-if value="{{th.cmpPlus}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M12 4v16"></path><path d="M4 12h16"></path></svg></sc-if>{{th.cmpLabel}}</button></sc-if>
+
+<button class="rg-ic" onClick="{{th.toggle}}" aria-label="{{th.toggleAria}}"><sc-if value="{{th.expanded}}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M5 15l7-7 7 7"></path></svg></sc-if><sc-if value="{{th.collapsed}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M5 9l7 7 7-7"></path></svg></sc-if></button>
+</div>
+<sc-if value="{{th.expanded}}" hint-placeholder-val="{{ true }}">
+<div class="rg-tbody">
+<sc-if value="{{th.noShows}}" hint-placeholder-val="{{ false }}"><p class="rg-small rg-gray">No more showings today at this theatre.</p></sc-if>
+<sc-for list="{{th.groups}}" as="g" hint-placeholder-count="2">
+<p class="rg-fmtname">{{g.fmt}}</p>
+<div class="rg-pills">
+<sc-for list="{{g.pills}}" as="p" hint-placeholder-count="3">
+<button class="{{p.cls}}" onClick="{{p.tap}}" aria-pressed="{{p.on}}" aria-label="{{p.aria}}"><sc-if value="{{p.on}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M4 12.5l5 5L20 6.5"></path></svg></sc-if>{{p.time}}</button>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+
+<sc-if value="{{cmpBar}}" hint-placeholder-val="{{ false }}">
+<div class="rg-bar"><button class="rg-barbtn" onClick="{{openSheet}}" aria-label="{{cmpBarAria}}"><span>Compare ({{cmpCount}})</span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M5 15l7-7 7 7"></path></svg></button></div>
+</sc-if>
+
+</div>
+</sc-if>
+
+
+<sc-if value="{{isSeats}}" hint-placeholder-val="{{ false }}">
+<div class="rg-screen" data-key="seats">
+<div class="rg-scroll">
+
+<div class="rg-top"><button class="rg-ic" onClick="{{back}}" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M20 12H5"></path><path d="M11 5l-7 7 7 7"></path></svg></button><div class="rg-grow"><h1 class="rg-h2">{{movieTitle}}</h1></div></div>
+<div class="rg-pad" style="padding-bottom:0"><p class="rg-sub" style="margin-top:0">{{seatDateTime}}</p><p class="rg-meta">{{seatLocFmt}}</p></div>
+
+
+<div class="rg-price">
+<h2 class="rg-h2" style="padding-top:8px">Tickets</h2>
+<sc-for list="{{types}}" as="tp" hint-placeholder-count="3">
+<div class="rg-prow"><div><div class="rg-ptype">{{tp.name}}</div><div class="rg-pamt">{{tp.price}} each</div></div>
+<div class="rg-stepper"><button class="rg-sbtn" onClick="{{tp.minus}}" disabled="{{tp.minusOff}}" aria-label="{{tp.minusAria}}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M4 12h16"></path></svg></button><span class="rg-snum">{{tp.count}}</span><button class="rg-sbtn" onClick="{{tp.plus}}" disabled="{{tp.plusOff}}" aria-label="{{tp.plusAria}}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M12 4v16"></path><path d="M4 12h16"></path></svg></button></div></div>
+</sc-for>
+<div class="rg-divider"></div>
+<sc-for list="{{lines}}" as="ln" hint-placeholder-count="1">
+<div class="rg-line"><span>{{ln.left}}</span><span>{{ln.right}}</span></div>
+</sc-for>
+<div class="rg-total"><span>Total due</span><span>{{total}}</span></div>
+<p class="rg-small rg-gray" style="margin-top:6px">Adult price, fees included. Child is $4.00 less and senior is $3.00 less.</p>
+</div>
+<div class="rg-count"><h2 class="rg-h2">{{seatHeading}}</h2><span class="rg-small rg-gray">{{seatSub}}</span></div>
+<sc-if value="{{hasNote}}" hint-placeholder-val="{{ false }}">
+<div class="{{noteCls}}" role="status" style="margin:0 16px 8px"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6"></path><path d="M12 7.5v.5"></path></svg><span>{{noteText}}</span></div>
+</sc-if>
+<div style="padding:14px 16px 0"><svg width="358" height="30" viewBox="0 0 358 30" aria-hidden="true" style="display:block;fill:none;stroke:#fff;stroke-width:3"><path d="M8 28 Q179 -8 350 28"></path></svg><p class="rg-screenlab">Screen</p></div>
+<div class="rg-map" role="group" aria-label="Seat map">
+<sc-for list="{{seatRows}}" as="r" hint-placeholder-count="5">
+<div class="rg-seatrow"><span class="rg-rowlab" aria-hidden="true">{{r.row}}</span>
+<sc-for list="{{r.left}}" as="sx" hint-placeholder-count="4">
+<button class="rg-seat {{sx.cls}}" onClick="{{sx.tap}}" disabled="{{sx.taken}}" aria-pressed="{{sx.sel}}" aria-label="{{sx.aria}}"><span><sc-if value="{{sx.isSel}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M4 12.5l5 5L20 6.5"></path></svg></sc-if><sc-if value="{{sx.isTaken}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></sc-if><sc-if value="{{sx.isAcc}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><circle cx="11" cy="4.5" r="1.8"></circle><path d="M11 8v6h5l3 6"></path><path d="M7.5 11.5a5.5 5.5 0 1 0 7.5 8"></path></svg></sc-if><sc-if value="{{sx.isNum}}" hint-placeholder-val="{{ true }}">{{sx.num}}</sc-if></span></button>
+</sc-for>
+<span class="rg-aisle"></span>
+<sc-for list="{{r.right}}" as="sy" hint-placeholder-count="4">
+<button class="rg-seat {{sy.cls}}" onClick="{{sy.tap}}" disabled="{{sy.taken}}" aria-pressed="{{sy.sel}}" aria-label="{{sy.aria}}"><span><sc-if value="{{sy.isSel}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M4 12.5l5 5L20 6.5"></path></svg></sc-if><sc-if value="{{sy.isTaken}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></sc-if><sc-if value="{{sy.isAcc}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><circle cx="11" cy="4.5" r="1.8"></circle><path d="M11 8v6h5l3 6"></path><path d="M7.5 11.5a5.5 5.5 0 1 0 7.5 8"></path></svg></sc-if><sc-if value="{{sy.isNum}}" hint-placeholder-val="{{ true }}">{{sy.num}}</sc-if></span></button>
+</sc-for>
+</div>
+</sc-for>
+</div>
+<div class="rg-legend">
+<span class="rg-lg"><span class="rg-lgbox sel"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M4 12.5l5 5L20 6.5"></path></svg></span>Selected</span>
+<span class="rg-lg"><span class="rg-lgbox"></span>Available</span>
+<span class="rg-lg"><span class="rg-lgbox taken"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></span>Taken</span>
+<span class="rg-lg"><span class="rg-lgbox acc"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><circle cx="11" cy="4.5" r="1.8"></circle><path d="M11 8v6h5l3 6"></path><path d="M7.5 11.5a5.5 5.5 0 1 0 7.5 8"></path></svg></span>Accessible</span>
+</div>
+</div>
+<div class="rg-bar" style="display:flex;flex-direction:column;gap:8px">
+
+<sc-if value="{{cmpBar}}" hint-placeholder-val="{{ false }}"><button class="rg-barbtn" onClick="{{openSheet}}" aria-label="{{cmpBarAria}}"><span>Compare ({{cmpCount}})</span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M5 15l7-7 7 7"></path></svg></button></sc-if>
+
+<p class="rg-helper">{{contHelp}}</p>
+<div class="rg-footbtns">
+
+<sc-if value="{{saveVisible}}" hint-placeholder-val="{{ false }}"><button class="rg-btn sec" onClick="{{saveSeats}}" disabled="{{saveOff}}">Save Seats</button></sc-if>
+
+<button class="rg-btn" onClick="{{continuePay}}" disabled="{{contOff}}">Continue</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+
+<sc-if value="{{isPay}}" hint-placeholder-val="{{ false }}">
+<div class="rg-screen" data-key="pay">
+<div class="rg-top"><button class="rg-ic" onClick="{{back}}" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M20 12H5"></path><path d="M11 5l-7 7 7 7"></path></svg></button><h1 class="rg-h1 rg-grow">Confirm &amp; pay</h1></div>
+<div class="rg-scroll">
+<div class="rg-pad rg-stack">
+<div class="rg-card">
+<h2 class="rg-h2">{{payTheater}}</h2>
+<p class="rg-meta">{{payShow}}</p>
+<p class="rg-meta">{{paySeats}}</p>
+<div class="rg-divider"></div>
+<sc-for list="{{payLines}}" as="pl" hint-placeholder-count="2">
+<div class="rg-line"><span>{{pl.left}}</span><span>{{pl.right}}</span></div>
+</sc-for>
+<div class="rg-total"><span>Total due</span><span>{{payTotal}}</span></div>
+</div>
+<div class="rg-timer" role="timer"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.5 2"></path></svg><span>Seats held for {{holdText}}</span></div>
+<div class="rg-field">
+<label class="rg-label" for="rg-email">Email for your tickets</label>
+<input class="rg-input" id="rg-email" type="email" placeholder="name@example.com" value="{{email}}" onChange="{{onEmail}}">
+<p class="rg-small rg-gray">Guest checkout. No account needed.</p>
+<button class="rg-link" onClick="{{signInRewards}}">Sign in for Rewards</button>
+</div>
+<div class="rg-stack" style="gap:8px">
+<button class="rg-rowbtn" onClick="{{toggleVoucher}}" aria-expanded="{{voucherOpen}}"><span>Have a voucher code?</span><sc-if value="{{voucherOpen}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M5 15l7-7 7 7"></path></svg></sc-if><sc-if value="{{voucherClosed}}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M5 9l7 7 7-7"></path></svg></sc-if></button>
+<sc-if value="{{voucherOpen}}" hint-placeholder-val="{{ false }}">
+<div class="rg-field">
+<label class="rg-label" for="rg-voucher">Voucher code</label>
+<div style="display:flex;gap:8px"><input class="rg-input" id="rg-voucher" type="text" value="{{voucher}}" onChange="{{onVoucher}}"><button class="rg-btn sec" style="flex:none" onClick="{{applyVoucher}}">Apply</button></div>
+<sc-if value="{{hasVoucherMsg}}" hint-placeholder-val="{{ false }}"><p class="rg-small" role="status">{{voucherMsg}}</p></sc-if>
+</div>
+</sc-if>
+</div>
+<button class="rg-rowbtn" onClick="{{openFood}}"><span>Add food to your order <span class="rg-small rg-gray">(optional)</span></span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M9 5l7 7-7 7"></path></svg></button>
+<div class="rg-stack" style="gap:10px">
+<h2 class="rg-h2">Pay</h2>
+<button class="rg-btn pay" onClick="{{pay}}">Apple Pay</button>
+<button class="rg-btn pay" onClick="{{pay}}">Google Pay</button>
+<button class="rg-btn pay" onClick="{{pay}}">PayPal</button>
+<p class="rg-small rg-gray">Prototype payment. Nothing is charged and no data is collected.</p>
+</div>
+</div>
+</div>
+<sc-if value="{{isExpired}}" hint-placeholder-val="{{ false }}">
+<div class="rg-scrim" data-key="scrim"></div>
+<div data-key="modal" class="rg-modal" role="alertdialog" aria-labelledby="exp-t"><h2 class="rg-h2" id="exp-t">Your seat hold ended</h2><p class="rg-small">That is okay. Nothing was charged. Your showing and tickets are still here, so you can pick seats again.</p><button class="rg-btn" style="flex:none" onClick="{{pickAgain}}">Pick seats again</button></div>
+</sc-if>
+</div>
+</sc-if>
+
+
+<sc-if value="{{isFood}}" hint-placeholder-val="{{ false }}">
+<div class="rg-screen" data-key="food">
+<div class="rg-top"><button class="rg-ic" onClick="{{back}}" aria-label="Back to Confirm and pay"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M20 12H5"></path><path d="M11 5l-7 7 7 7"></path></svg></button><h1 class="rg-h1 rg-grow">Add food</h1></div>
+<div class="rg-scroll">
+<div class="rg-pad rg-stack">
+<div class="rg-timer" role="timer"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.5 2"></path></svg><span>Seats held for {{holdText}}</span></div>
+<div class="rg-card" style="padding:8px 16px">
+<sc-for list="{{foodRows}}" as="f" hint-placeholder-count="5">
+<div class="rg-frow"><div><div class="rg-ptype">{{f.name}}</div><div class="rg-pamt">{{f.price}}</div></div>
+<div class="rg-stepper"><button class="rg-sbtn" onClick="{{f.minus}}" disabled="{{f.minusOff}}" aria-label="{{f.minusAria}}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M4 12h16"></path></svg></button><span class="rg-snum">{{f.qty}}</span><button class="rg-sbtn" onClick="{{f.plus}}" aria-label="{{f.plusAria}}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M12 4v16"></path><path d="M4 12h16"></path></svg></button></div></div>
+</sc-for>
+</div>
+</div>
+</div>
+<div class="rg-bar"><button class="rg-btn" style="width:100%" onClick="{{commitFood}}">{{foodBtn}}</button></div>
+<sc-if value="{{isExpired}}" hint-placeholder-val="{{ false }}">
+<div class="rg-scrim" data-key="scrim"></div>
+<div data-key="modal" class="rg-modal" role="alertdialog" aria-labelledby="exp-t2"><h2 class="rg-h2" id="exp-t2">Your seat hold ended</h2><p class="rg-small">That is okay. Nothing was charged. Your showing and tickets are still here, so you can pick seats again.</p><button class="rg-btn" style="flex:none" onClick="{{pickAgain}}">Pick seats again</button></div>
+</sc-if>
+</div>
+</sc-if>
+
+
+<sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+<div class="rg-screen" data-key="done">
+<div class="rg-scroll">
+<div class="rg-pad rg-stack" style="padding-top:20px">
+<div class="rg-hero"><span class="rg-checkbig"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M4 12.5l5 5L20 6.5"></path></svg></span><h1 class="rg-h1">You're all set</h1><p class="rg-meta">Confirmation {{code}}</p></div>
+<div class="rg-card">
+<h2 class="rg-h2">{{payTheater}}</h2>
+<p class="rg-meta">{{payShow}}</p>
+<p class="rg-meta">{{paySeats}}</p>
+<div class="rg-divider"></div>
+<sc-for list="{{payLines}}" as="pl" hint-placeholder-count="2">
+<div class="rg-line"><span>{{pl.left}}</span><span>{{pl.right}}</span></div>
+</sc-for>
+<div class="rg-total"><span>Total paid</span><span>{{payTotal}}</span></div>
+</div>
+<div class="rg-card" style="display:flex;flex-direction:column;gap:10px">
+<div class="rg-qr" role="img" aria-label="QR code placeholder"><sc-for list="{{qr}}" as="q" hint-placeholder-count="441"><span class="rg-qc {{q.cls}}"></span></sc-for></div>
+<p class="rg-small rg-gray" style="text-align:center">QR code placeholder. Tickets sent to {{doneEmail}}.</p>
+</div>
+<button class="rg-btn" style="flex:none" onClick="{{restart}}">Back to home</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+
+<sc-if value="{{isPromos}}" hint-placeholder-val="{{ false }}">
+<div class="rg-screen" data-key="promos">
+<div class="rg-top"><button class="rg-ic" onClick="{{back}}" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M20 12H5"></path><path d="M11 5l-7 7 7 7"></path></svg></button><h1 class="rg-h1 rg-grow">Promos</h1></div>
+<div class="rg-scroll" style="padding-top:8px">
+<div class="rg-deal"><div class="rg-dealtop"></div><h2 class="rg-h2">Student discount</h2><p class="rg-small rg-gray">Show a valid student ID at the box office for student pricing.</p>
+<sc-if value="{{promoOpen}}" hint-placeholder-val="{{ false }}"><p class="rg-small">Bring your current student ID. Student pricing is applied at the box office, not in the app. Ask the box office for details at your theatre.</p></sc-if>
+<div style="display:flex;gap:8px"><button class="rg-btn sec" onClick="{{togglePromo}}" aria-expanded="{{promoOpen}}">{{promoLabel}}</button><button class="rg-btn" onClick="{{promoToday}}">See today's showtimes</button></div></div>
+<div class="rg-deal"><div class="rg-dealtop"></div><h2 class="rg-h2">Tuesday value day</h2><p class="rg-small rg-gray">Lower prices on select Tuesday showtimes.</p><button class="rg-btn" style="flex:none" onClick="{{promoTue}}">See Tuesday showtimes</button></div>
+<div class="rg-deal"><div class="rg-dealtop"></div><h2 class="rg-h2">Join Rewards</h2><p class="rg-small rg-gray">Earn credits on tickets and snacks every visit.</p><button class="rg-btn sec" style="flex:none" onClick="{{goRewards}}">View Rewards</button></div>
+</div>
+<nav class="rg-nav" aria-label="Main"><sc-for list="{{navItems}}" as="nv" hint-placeholder-count="5"><button class="rg-nbtn {{nv.cls}}" onClick="{{nv.go}}" aria-current="{{nv.ariaCur}}"><sc-if value="{{nv.isTh}}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M3 10l9-6 9 6v10H3z"></path><path d="M9 20v-6h6v6"></path></svg></sc-if><sc-if value="{{nv.isMov}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M3 5h18v14H3z"></path><path d="M7 5v14"></path><path d="M17 5v14"></path><path d="M3 9.5h4"></path><path d="M17 9.5h4"></path><path d="M3 14.5h4"></path><path d="M17 14.5h4"></path></svg></sc-if><sc-if value="{{nv.isRew}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.3l1.1-6.2L3 9.7l6.2-.9z"></path></svg></sc-if><sc-if value="{{nv.isPro}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M3 12V4h8l10 10-8 8z"></path><path d="M7.5 8.5v.5"></path></svg></sc-if><sc-if value="{{nv.isMore}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M4 12h3"></path><path d="M10.5 12h3"></path><path d="M17 12h3"></path></svg></sc-if><span>{{nv.label}}</span></button></sc-for></nav>
+</div>
+</sc-if>
+
+
+<sc-if value="{{isRewards}}" hint-placeholder-val="{{ false }}">
+<div class="rg-screen" data-key="rewards">
+<div class="rg-top"><button class="rg-ic" onClick="{{back}}" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M20 12H5"></path><path d="M11 5l-7 7 7 7"></path></svg></button><h1 class="rg-h1 rg-grow">Rewards</h1></div>
+<div class="rg-scroll" style="padding-top:8px">
+<div class="rg-deal"><div class="rg-dealtop"></div><h2 class="rg-h2">Sign in to see your Rewards</h2><p class="rg-small rg-gray">Members earn credits on tickets and snacks, and get member-only offers.</p>
+<div style="display:flex;gap:8px"><button class="rg-btn" onClick="{{signIn}}">Sign in</button><button class="rg-btn sec" onClick="{{signIn}}">Join</button></div></div>
+<div class="rg-deal"><h2 class="rg-h2">How it works</h2><p class="rg-small">1. Book tickets or order snacks.</p><p class="rg-small">2. Earn credits on every purchase.</p><p class="rg-small">3. Use credits toward future visits.</p><button class="rg-btn sec" style="flex:none" onClick="{{goPromosFromRewards}}">View promos</button></div>
+</div>
+<nav class="rg-nav" aria-label="Main"><sc-for list="{{navItems}}" as="nv" hint-placeholder-count="5"><button class="rg-nbtn {{nv.cls}}" onClick="{{nv.go}}" aria-current="{{nv.ariaCur}}"><sc-if value="{{nv.isTh}}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M3 10l9-6 9 6v10H3z"></path><path d="M9 20v-6h6v6"></path></svg></sc-if><sc-if value="{{nv.isMov}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M3 5h18v14H3z"></path><path d="M7 5v14"></path><path d="M17 5v14"></path><path d="M3 9.5h4"></path><path d="M17 9.5h4"></path><path d="M3 14.5h4"></path><path d="M17 14.5h4"></path></svg></sc-if><sc-if value="{{nv.isRew}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.3l1.1-6.2L3 9.7l6.2-.9z"></path></svg></sc-if><sc-if value="{{nv.isPro}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M3 12V4h8l10 10-8 8z"></path><path d="M7.5 8.5v.5"></path></svg></sc-if><sc-if value="{{nv.isMore}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M4 12h3"></path><path d="M10.5 12h3"></path><path d="M17 12h3"></path></svg></sc-if><span>{{nv.label}}</span></button></sc-for></nav>
+</div>
+</sc-if>
+
+
+
+<sc-if value="{{sheetCompare}}" hint-placeholder-val="{{ false }}">
+<div class="rg-scrim" data-key="scrim"></div>
+<section data-key="sheet" class="rg-sheet cmp" role="dialog" aria-modal="true" aria-labelledby="cmp-t">
+<div class="rg-sh-head"><div><h2 class="rg-h1" id="cmp-t">Compare Showings</h2><p class="rg-meta">Adult price, fees included</p></div><button class="rg-ic" onClick="{{closeSheet}}" aria-label="Close compare"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M5 5l14 14"></path><path d="M19 5L5 19"></path></svg></button></div>
+<div class="rg-sh-body">
+<sc-if value="{{cmpEmpty}}" hint-placeholder-val="{{ false }}">
+<div class="rg-ccard"><h3 class="rg-h2">No showings to compare yet</h3><p class="rg-small rg-gray">Turn on Compare mode, then tap times to add them here.</p><button class="rg-btn" style="flex:none" onClick="{{backToTimes}}">Back to showtimes</button></div>
+</sc-if>
+<sc-if value="{{cmpOne}}" hint-placeholder-val="{{ false }}">
+<div class="rg-info"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6"></path><path d="M12 7.5v.5"></path></svg><span>Add another showing to compare</span></div>
+</sc-if>
+<sc-for list="{{cmpCards}}" as="c" hint-placeholder-count="3">
+<div class="rg-ccard {{c.cls}}">
+<div class="rg-crow"><div><p class="rg-ctitle">{{c.title}}</p><p class="rg-small rg-gray">{{c.loc}}</p></div><p class="rg-cprice">{{c.price}}</p></div>
+<div class="rg-tags"><sc-for list="{{c.tags}}" as="tg" hint-placeholder-count="1"><span class="rg-tag {{tg.cls}}">{{tg.text}}</span></sc-for></div>
+<sc-if value="{{c.hasSeats}}" hint-placeholder-val="{{ false }}"><p class="rg-seats-saved"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M4 12.5l5 5L20 6.5"></path></svg>{{c.seatsText}}</p></sc-if>
+<div class="rg-cact"><button class="rg-link" onClick="{{c.remove}}" aria-label="{{c.removeAria}}">Remove</button><button class="rg-csel {{c.selCls}}" onClick="{{c.pick}}" aria-pressed="{{c.isSel}}"><sc-if value="{{c.isSel}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M4 12.5l5 5L20 6.5"></path></svg></sc-if>{{c.selLabel}}</button></div>
+</div>
+</sc-for>
+<sc-if value="{{cmpWarn}}" hint-placeholder-val="{{ false }}"><div class="rg-warn" role="status"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6"></path><path d="M12 7.5v.5"></path></svg><span>{{cmpWarnText}}</span></div></sc-if>
+<p class="rg-foot">*Seats not held until checkout</p>
+</div>
+<div class="rg-sh-foot"><button class="rg-btn" style="flex:none" onClick="{{confirmShowing}}" disabled="{{confirmOff}}">Confirm Showing</button></div>
+</section>
+</sc-if>
+
+
+
+
+</div>
+</div>
+
+
+</div>
+
+</script>
+<script type="text/template" id="tplB">
+<div class="pa-root">
+<div class="pa-phone">
+<div class="rg">
+
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+<div class="rg-toast" data-key="toast" role="status"><span>{{toastText}}</span><sc-if value="{{hasToastAct}}" hint-placeholder-val="{{ false }}"><button onClick="{{toastActGo}}">{{toastActLabel}}</button></sc-if></div>
+</sc-if>
+
+<sc-if value="{{showProgress}}" hint-placeholder-val="{{ true }}">
+<nav data-key="prog" class="rg-prog {{progCls}}" aria-label="Booking progress">
+<sc-for list="{{steps}}" as="st" hint-placeholder-count="4">
+<button class="rg-step {{st.cls}}" onClick="{{st.tap}}" disabled="{{st.disabled}}" aria-current="{{st.ariaCur}}" aria-label="{{st.aria}}">
+<span class="rg-circrow"><span class="rg-con {{st.lcls}}"></span><span class="rg-circ"><sc-if value="{{st.isDone}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M4 12.5l5 5L20 6.5"></path></svg></sc-if><sc-if value="{{st.isNum}}" hint-placeholder-val="{{ true }}">{{st.n}}</sc-if></span><span class="rg-con {{st.rcls}}"></span></span>
+<span class="rg-slab">{{st.label}}</span>
+</button>
+</sc-for>
+</nav>
+</sc-if>
+
+
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ false }}">
+<div class="rg-screen" data-key="home">
+<div class="rg-scroll">
+<div class="rg-hometop"><h1 class="rg-brand">Regal Cinemas</h1><button class="rg-link" onClick="{{signIn}}">Sign in</button></div>
+<section class="rg-sec">
+<h2 class="rg-h2">Now playing</h2>
+<div class="rg-carousel">
+<sc-for list="{{movies}}" as="m" hint-placeholder-count="6">
+<button class="rg-pcard" onClick="{{m.pick}}" aria-label="{{m.aria}}"><span class="rg-poster" style="background:{{m.grad}}"><span class="rg-ptitle">{{m.title}}</span></span><span class="rg-meta">{{m.meta}}</span></button>
+</sc-for>
+</div>
+</section>
+<section class="rg-sec">
+<h2 class="rg-h2">Deals</h2>
+<div class="rg-deal"><div class="rg-dealtop"></div><h3 class="rg-h2">Student discount</h3><p class="rg-small rg-gray">Show a valid student ID at the box office for student pricing.</p><button class="rg-btn sec" onClick="{{goPromos}}">View promos</button></div>
+<div class="rg-deal"><div class="rg-dealtop"></div><h3 class="rg-h2">Tuesday value day</h3><p class="rg-small rg-gray">Lower prices on select Tuesday showtimes.</p><button class="rg-btn sec" onClick="{{goPromos}}">View promos</button></div>
+</section>
+</div>
+<nav class="rg-nav" aria-label="Main"><sc-for list="{{navItems}}" as="nv" hint-placeholder-count="5"><button class="rg-nbtn {{nv.cls}}" onClick="{{nv.go}}" aria-current="{{nv.ariaCur}}"><sc-if value="{{nv.isTh}}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M3 10l9-6 9 6v10H3z"></path><path d="M9 20v-6h6v6"></path></svg></sc-if><sc-if value="{{nv.isMov}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M3 5h18v14H3z"></path><path d="M7 5v14"></path><path d="M17 5v14"></path><path d="M3 9.5h4"></path><path d="M17 9.5h4"></path><path d="M3 14.5h4"></path><path d="M17 14.5h4"></path></svg></sc-if><sc-if value="{{nv.isRew}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.3l1.1-6.2L3 9.7l6.2-.9z"></path></svg></sc-if><sc-if value="{{nv.isPro}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M3 12V4h8l10 10-8 8z"></path><path d="M7.5 8.5v.5"></path></svg></sc-if><sc-if value="{{nv.isMore}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M4 12h3"></path><path d="M10.5 12h3"></path><path d="M17 12h3"></path></svg></sc-if><span>{{nv.label}}</span></button></sc-for></nav>
+</div>
+</sc-if>
+
+
+<sc-if value="{{isMovies}}" hint-placeholder-val="{{ false }}">
+<div class="rg-screen" data-key="movies">
+<div class="rg-top"><button class="rg-ic" onClick="{{back}}" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M20 12H5"></path><path d="M11 5l-7 7 7 7"></path></svg></button><h1 class="rg-h1 rg-grow">Pick a movie</h1></div>
+<div class="rg-scroll">
+<div class="rg-grid">
+<sc-for list="{{movies}}" as="m" hint-placeholder-count="6">
+<button class="rg-pcard" onClick="{{m.pick}}" aria-label="{{m.aria}}"><span class="rg-poster" style="background:{{m.grad}}"><span class="rg-ptitle">{{m.title}}</span></span><span class="rg-meta">{{m.meta}}</span><sc-if value="{{m.chosen}}" hint-placeholder-val="{{ false }}"><span class="rg-tag t-low">Selected</span></sc-if></button>
+</sc-for>
+</div>
+</div>
+<nav class="rg-nav" aria-label="Main"><sc-for list="{{navItems}}" as="nv" hint-placeholder-count="5"><button class="rg-nbtn {{nv.cls}}" onClick="{{nv.go}}" aria-current="{{nv.ariaCur}}"><sc-if value="{{nv.isTh}}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M3 10l9-6 9 6v10H3z"></path><path d="M9 20v-6h6v6"></path></svg></sc-if><sc-if value="{{nv.isMov}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M3 5h18v14H3z"></path><path d="M7 5v14"></path><path d="M17 5v14"></path><path d="M3 9.5h4"></path><path d="M17 9.5h4"></path><path d="M3 14.5h4"></path><path d="M17 14.5h4"></path></svg></sc-if><sc-if value="{{nv.isRew}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.3l1.1-6.2L3 9.7l6.2-.9z"></path></svg></sc-if><sc-if value="{{nv.isPro}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M3 12V4h8l10 10-8 8z"></path><path d="M7.5 8.5v.5"></path></svg></sc-if><sc-if value="{{nv.isMore}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M4 12h3"></path><path d="M10.5 12h3"></path><path d="M17 12h3"></path></svg></sc-if><span>{{nv.label}}</span></button></sc-for></nav>
+</div>
+</sc-if>
+
+
+<sc-if value="{{isTime}}" hint-placeholder-val="{{ false }}">
+<div class="rg-screen" data-key="time">
+<div class="rg-top"><button class="rg-ic" onClick="{{back}}" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M20 12H5"></path><path d="M11 5l-7 7 7 7"></path></svg></button><span class="rg-grow"></span>
+
+</div>
+<div class="rg-scroll">
+<div class="rg-pad">
+<h1 class="rg-h1">{{movieTitle}}</h1>
+<p class="rg-meta">{{movieMeta}}</p>
+<p class="rg-sub">{{dateLabel}} | All formats</p>
+<div class="rg-chips" role="group" aria-label="Date">
+<sc-for list="{{dates}}" as="d" hint-placeholder-count="7">
+<button class="rg-chip {{d.cls}}" onClick="{{d.pick}}" aria-pressed="{{d.on}}"><sc-if value="{{d.on}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M4 12.5l5 5L20 6.5"></path></svg></sc-if>{{d.label}}</button>
+</sc-for>
+</div>
+<sc-if value="{{noToday}}" hint-placeholder-val="{{ false }}">
+<div class="rg-empty"><h2 class="rg-h2">No more showings today</h2><p class="rg-small rg-gray">All of today's showings for this movie have started. Next up: {{nextDateLabel}}.</p><button class="rg-btn" onClick="{{showNext}}">See {{nextDateLabel}} showings</button></div>
+</sc-if>
+<sc-for list="{{theaters}}" as="th" hint-placeholder-count="4">
+<div class="rg-tcard">
+<div class="rg-thead">
+<button class="rg-thead-main" onClick="{{th.toggle}}" aria-expanded="{{th.expanded}}"><span class="rg-tname">{{th.name}}</span><span class="rg-tmeta">{{th.dist}} | {{th.formatsText}}</span></button>
+
+<button class="rg-ic" onClick="{{th.toggle}}" aria-label="{{th.toggleAria}}"><sc-if value="{{th.expanded}}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M5 15l7-7 7 7"></path></svg></sc-if><sc-if value="{{th.collapsed}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M5 9l7 7 7-7"></path></svg></sc-if></button>
+</div>
+<sc-if value="{{th.expanded}}" hint-placeholder-val="{{ true }}">
+<div class="rg-tbody">
+<sc-if value="{{th.noShows}}" hint-placeholder-val="{{ false }}"><p class="rg-small rg-gray">No more showings today at this theatre.</p></sc-if>
+<sc-for list="{{th.groups}}" as="g" hint-placeholder-count="2">
+<p class="rg-fmtname">{{g.fmt}}</p>
+<div class="rg-pills">
+<sc-for list="{{g.pills}}" as="p" hint-placeholder-count="3">
+<button class="{{p.cls}}" onClick="{{p.tap}}" aria-pressed="{{p.on}}" aria-label="{{p.aria}}"><sc-if value="{{p.on}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M4 12.5l5 5L20 6.5"></path></svg></sc-if>{{p.time}}</button>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+
+</div>
+</sc-if>
+
+
+<sc-if value="{{isSeats}}" hint-placeholder-val="{{ false }}">
+<div class="rg-screen" data-key="seats">
+<div class="rg-scroll">
+
+
+<div class="rg-top"><button class="rg-ic" onClick="{{back}}" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M20 12H5"></path><path d="M11 5l-7 7 7 7"></path></svg></button><div class="rg-grow"><p class="rg-small" style="font-weight:600">{{movieTitle}}</p><p class="rg-meta">{{seatDateOnly}}</p></div></div>
+<div class="rg-sumcard {{sumCls}}"><h1 class="rg-sumtitle">{{sumTitle}}</h1><p class="rg-small">{{sumLine}}</p><sc-if value="{{justSwitched}}" hint-placeholder-val="{{ false }}"><p class="rg-saved"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M4 12.5l5 5L20 6.5"></path></svg>Switch saved</p></sc-if></div>
+<div class="rg-others" role="region" aria-label="Other options">
+<h2 class="rg-h2">Other options</h2>
+<sc-if value="{{altLowest}}" hint-placeholder-val="{{ false }}"><p class="rg-lowest"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M4 12.5l5 5L20 6.5"></path></svg>This is the lowest price around this time</p></sc-if>
+<sc-for list="{{altRows}}" as="ar" hint-placeholder-count="3">
+<div class="rg-orow"><div class="rg-otxt"><p class="rg-otime">{{ar.title}}</p><p class="rg-oth">{{ar.sub}}</p></div><span class="rg-diff {{ar.cls}}"><sc-if value="{{ar.isLess}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M12 4v16"></path><path d="M6 14l6 6 6-6"></path></svg></sc-if><sc-if value="{{ar.isMore}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M12 20V4"></path><path d="M6 10l6-6 6 6"></path></svg></sc-if>{{ar.diff}}</span><button class="rg-swbtn" onClick="{{ar.open}}" aria-label="{{ar.aria}}">Switch</button></div>
+</sc-for>
+</div>
+
+<div class="rg-price">
+<h2 class="rg-h2" style="padding-top:8px">Tickets</h2>
+<sc-for list="{{types}}" as="tp" hint-placeholder-count="3">
+<div class="rg-prow"><div><div class="rg-ptype">{{tp.name}}</div><div class="rg-pamt">{{tp.price}} each</div></div>
+<div class="rg-stepper"><button class="rg-sbtn" onClick="{{tp.minus}}" disabled="{{tp.minusOff}}" aria-label="{{tp.minusAria}}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M4 12h16"></path></svg></button><span class="rg-snum">{{tp.count}}</span><button class="rg-sbtn" onClick="{{tp.plus}}" disabled="{{tp.plusOff}}" aria-label="{{tp.plusAria}}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M12 4v16"></path><path d="M4 12h16"></path></svg></button></div></div>
+</sc-for>
+<div class="rg-divider"></div>
+<sc-for list="{{lines}}" as="ln" hint-placeholder-count="1">
+<div class="rg-line"><span>{{ln.left}}</span><span>{{ln.right}}</span></div>
+</sc-for>
+<div class="rg-total"><span>Total due</span><span>{{total}}</span></div>
+<p class="rg-small rg-gray" style="margin-top:6px">Adult price, fees included. Child is $4.00 less and senior is $3.00 less.</p>
+</div>
+<div class="rg-count"><h2 class="rg-h2">{{seatHeading}}</h2><span class="rg-small rg-gray">{{seatSub}}</span></div>
+<sc-if value="{{hasNote}}" hint-placeholder-val="{{ false }}">
+<div class="{{noteCls}}" role="status" style="margin:0 16px 8px"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6"></path><path d="M12 7.5v.5"></path></svg><span>{{noteText}}</span></div>
+</sc-if>
+<div style="padding:14px 16px 0"><svg width="358" height="30" viewBox="0 0 358 30" aria-hidden="true" style="display:block;fill:none;stroke:#fff;stroke-width:3"><path d="M8 28 Q179 -8 350 28"></path></svg><p class="rg-screenlab">Screen</p></div>
+<div class="rg-map" role="group" aria-label="Seat map">
+<sc-for list="{{seatRows}}" as="r" hint-placeholder-count="5">
+<div class="rg-seatrow"><span class="rg-rowlab" aria-hidden="true">{{r.row}}</span>
+<sc-for list="{{r.left}}" as="sx" hint-placeholder-count="4">
+<button class="rg-seat {{sx.cls}}" onClick="{{sx.tap}}" disabled="{{sx.taken}}" aria-pressed="{{sx.sel}}" aria-label="{{sx.aria}}"><span><sc-if value="{{sx.isSel}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M4 12.5l5 5L20 6.5"></path></svg></sc-if><sc-if value="{{sx.isTaken}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></sc-if><sc-if value="{{sx.isAcc}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><circle cx="11" cy="4.5" r="1.8"></circle><path d="M11 8v6h5l3 6"></path><path d="M7.5 11.5a5.5 5.5 0 1 0 7.5 8"></path></svg></sc-if><sc-if value="{{sx.isNum}}" hint-placeholder-val="{{ true }}">{{sx.num}}</sc-if></span></button>
+</sc-for>
+<span class="rg-aisle"></span>
+<sc-for list="{{r.right}}" as="sy" hint-placeholder-count="4">
+<button class="rg-seat {{sy.cls}}" onClick="{{sy.tap}}" disabled="{{sy.taken}}" aria-pressed="{{sy.sel}}" aria-label="{{sy.aria}}"><span><sc-if value="{{sy.isSel}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M4 12.5l5 5L20 6.5"></path></svg></sc-if><sc-if value="{{sy.isTaken}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></sc-if><sc-if value="{{sy.isAcc}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><circle cx="11" cy="4.5" r="1.8"></circle><path d="M11 8v6h5l3 6"></path><path d="M7.5 11.5a5.5 5.5 0 1 0 7.5 8"></path></svg></sc-if><sc-if value="{{sy.isNum}}" hint-placeholder-val="{{ true }}">{{sy.num}}</sc-if></span></button>
+</sc-for>
+</div>
+</sc-for>
+</div>
+<div class="rg-legend">
+<span class="rg-lg"><span class="rg-lgbox sel"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M4 12.5l5 5L20 6.5"></path></svg></span>Selected</span>
+<span class="rg-lg"><span class="rg-lgbox"></span>Available</span>
+<span class="rg-lg"><span class="rg-lgbox taken"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></span>Taken</span>
+<span class="rg-lg"><span class="rg-lgbox acc"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><circle cx="11" cy="4.5" r="1.8"></circle><path d="M11 8v6h5l3 6"></path><path d="M7.5 11.5a5.5 5.5 0 1 0 7.5 8"></path></svg></span>Accessible</span>
+</div>
+</div>
+<div class="rg-bar" style="display:flex;flex-direction:column;gap:8px">
+
+<p class="rg-helper">{{contHelp}}</p>
+<div class="rg-footbtns">
+
+<button class="rg-btn" onClick="{{continuePay}}" disabled="{{contOff}}">Continue</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+
+<sc-if value="{{isPay}}" hint-placeholder-val="{{ false }}">
+<div class="rg-screen" data-key="pay">
+<div class="rg-top"><button class="rg-ic" onClick="{{back}}" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M20 12H5"></path><path d="M11 5l-7 7 7 7"></path></svg></button><h1 class="rg-h1 rg-grow">Confirm &amp; pay</h1></div>
+<div class="rg-scroll">
+<div class="rg-pad rg-stack">
+<div class="rg-card">
+<h2 class="rg-h2">{{payTheater}}</h2>
+<p class="rg-meta">{{payShow}}</p>
+<p class="rg-meta">{{paySeats}}</p>
+<div class="rg-divider"></div>
+<sc-for list="{{payLines}}" as="pl" hint-placeholder-count="2">
+<div class="rg-line"><span>{{pl.left}}</span><span>{{pl.right}}</span></div>
+</sc-for>
+<div class="rg-total"><span>Total due</span><span>{{payTotal}}</span></div>
+</div>
+<div class="rg-timer" role="timer"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.5 2"></path></svg><span>Seats held for {{holdText}}</span></div>
+<div class="rg-field">
+<label class="rg-label" for="rg-email">Email for your tickets</label>
+<input class="rg-input" id="rg-email" type="email" placeholder="name@example.com" value="{{email}}" onChange="{{onEmail}}">
+<p class="rg-small rg-gray">Guest checkout. No account needed.</p>
+<button class="rg-link" onClick="{{signInRewards}}">Sign in for Rewards</button>
+</div>
+<div class="rg-stack" style="gap:8px">
+<button class="rg-rowbtn" onClick="{{toggleVoucher}}" aria-expanded="{{voucherOpen}}"><span>Have a voucher code?</span><sc-if value="{{voucherOpen}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M5 15l7-7 7 7"></path></svg></sc-if><sc-if value="{{voucherClosed}}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M5 9l7 7 7-7"></path></svg></sc-if></button>
+<sc-if value="{{voucherOpen}}" hint-placeholder-val="{{ false }}">
+<div class="rg-field">
+<label class="rg-label" for="rg-voucher">Voucher code</label>
+<div style="display:flex;gap:8px"><input class="rg-input" id="rg-voucher" type="text" value="{{voucher}}" onChange="{{onVoucher}}"><button class="rg-btn sec" style="flex:none" onClick="{{applyVoucher}}">Apply</button></div>
+<sc-if value="{{hasVoucherMsg}}" hint-placeholder-val="{{ false }}"><p class="rg-small" role="status">{{voucherMsg}}</p></sc-if>
+</div>
+</sc-if>
+</div>
+<button class="rg-rowbtn" onClick="{{openFood}}"><span>Add food to your order <span class="rg-small rg-gray">(optional)</span></span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M9 5l7 7-7 7"></path></svg></button>
+<div class="rg-stack" style="gap:10px">
+<h2 class="rg-h2">Pay</h2>
+<button class="rg-btn pay" onClick="{{pay}}">Apple Pay</button>
+<button class="rg-btn pay" onClick="{{pay}}">Google Pay</button>
+<button class="rg-btn pay" onClick="{{pay}}">PayPal</button>
+<p class="rg-small rg-gray">Prototype payment. Nothing is charged and no data is collected.</p>
+</div>
+</div>
+</div>
+<sc-if value="{{isExpired}}" hint-placeholder-val="{{ false }}">
+<div class="rg-scrim" data-key="scrim"></div>
+<div data-key="modal" class="rg-modal" role="alertdialog" aria-labelledby="exp-t"><h2 class="rg-h2" id="exp-t">Your seat hold ended</h2><p class="rg-small">That is okay. Nothing was charged. Your showing and tickets are still here, so you can pick seats again.</p><button class="rg-btn" style="flex:none" onClick="{{pickAgain}}">Pick seats again</button></div>
+</sc-if>
+</div>
+</sc-if>
+
+
+<sc-if value="{{isFood}}" hint-placeholder-val="{{ false }}">
+<div class="rg-screen" data-key="food">
+<div class="rg-top"><button class="rg-ic" onClick="{{back}}" aria-label="Back to Confirm and pay"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M20 12H5"></path><path d="M11 5l-7 7 7 7"></path></svg></button><h1 class="rg-h1 rg-grow">Add food</h1></div>
+<div class="rg-scroll">
+<div class="rg-pad rg-stack">
+<div class="rg-timer" role="timer"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.5 2"></path></svg><span>Seats held for {{holdText}}</span></div>
+<div class="rg-card" style="padding:8px 16px">
+<sc-for list="{{foodRows}}" as="f" hint-placeholder-count="5">
+<div class="rg-frow"><div><div class="rg-ptype">{{f.name}}</div><div class="rg-pamt">{{f.price}}</div></div>
+<div class="rg-stepper"><button class="rg-sbtn" onClick="{{f.minus}}" disabled="{{f.minusOff}}" aria-label="{{f.minusAria}}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M4 12h16"></path></svg></button><span class="rg-snum">{{f.qty}}</span><button class="rg-sbtn" onClick="{{f.plus}}" aria-label="{{f.plusAria}}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M12 4v16"></path><path d="M4 12h16"></path></svg></button></div></div>
+</sc-for>
+</div>
+</div>
+</div>
+<div class="rg-bar"><button class="rg-btn" style="width:100%" onClick="{{commitFood}}">{{foodBtn}}</button></div>
+<sc-if value="{{isExpired}}" hint-placeholder-val="{{ false }}">
+<div class="rg-scrim" data-key="scrim"></div>
+<div data-key="modal" class="rg-modal" role="alertdialog" aria-labelledby="exp-t2"><h2 class="rg-h2" id="exp-t2">Your seat hold ended</h2><p class="rg-small">That is okay. Nothing was charged. Your showing and tickets are still here, so you can pick seats again.</p><button class="rg-btn" style="flex:none" onClick="{{pickAgain}}">Pick seats again</button></div>
+</sc-if>
+</div>
+</sc-if>
+
+
+<sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+<div class="rg-screen" data-key="done">
+<div class="rg-scroll">
+<div class="rg-pad rg-stack" style="padding-top:20px">
+<div class="rg-hero"><span class="rg-checkbig"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M4 12.5l5 5L20 6.5"></path></svg></span><h1 class="rg-h1">You're all set</h1><p class="rg-meta">Confirmation {{code}}</p></div>
+<div class="rg-card">
+<h2 class="rg-h2">{{payTheater}}</h2>
+<p class="rg-meta">{{payShow}}</p>
+<p class="rg-meta">{{paySeats}}</p>
+<div class="rg-divider"></div>
+<sc-for list="{{payLines}}" as="pl" hint-placeholder-count="2">
+<div class="rg-line"><span>{{pl.left}}</span><span>{{pl.right}}</span></div>
+</sc-for>
+<div class="rg-total"><span>Total paid</span><span>{{payTotal}}</span></div>
+</div>
+<div class="rg-card" style="display:flex;flex-direction:column;gap:10px">
+<div class="rg-qr" role="img" aria-label="QR code placeholder"><sc-for list="{{qr}}" as="q" hint-placeholder-count="441"><span class="rg-qc {{q.cls}}"></span></sc-for></div>
+<p class="rg-small rg-gray" style="text-align:center">QR code placeholder. Tickets sent to {{doneEmail}}.</p>
+</div>
+<button class="rg-btn" style="flex:none" onClick="{{restart}}">Back to home</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+
+<sc-if value="{{isPromos}}" hint-placeholder-val="{{ false }}">
+<div class="rg-screen" data-key="promos">
+<div class="rg-top"><button class="rg-ic" onClick="{{back}}" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M20 12H5"></path><path d="M11 5l-7 7 7 7"></path></svg></button><h1 class="rg-h1 rg-grow">Promos</h1></div>
+<div class="rg-scroll" style="padding-top:8px">
+<div class="rg-deal"><div class="rg-dealtop"></div><h2 class="rg-h2">Student discount</h2><p class="rg-small rg-gray">Show a valid student ID at the box office for student pricing.</p>
+<sc-if value="{{promoOpen}}" hint-placeholder-val="{{ false }}"><p class="rg-small">Bring your current student ID. Student pricing is applied at the box office, not in the app. Ask the box office for details at your theatre.</p></sc-if>
+<div style="display:flex;gap:8px"><button class="rg-btn sec" onClick="{{togglePromo}}" aria-expanded="{{promoOpen}}">{{promoLabel}}</button><button class="rg-btn" onClick="{{promoToday}}">See today's showtimes</button></div></div>
+<div class="rg-deal"><div class="rg-dealtop"></div><h2 class="rg-h2">Tuesday value day</h2><p class="rg-small rg-gray">Lower prices on select Tuesday showtimes.</p><button class="rg-btn" style="flex:none" onClick="{{promoTue}}">See Tuesday showtimes</button></div>
+<div class="rg-deal"><div class="rg-dealtop"></div><h2 class="rg-h2">Join Rewards</h2><p class="rg-small rg-gray">Earn credits on tickets and snacks every visit.</p><button class="rg-btn sec" style="flex:none" onClick="{{goRewards}}">View Rewards</button></div>
+</div>
+<nav class="rg-nav" aria-label="Main"><sc-for list="{{navItems}}" as="nv" hint-placeholder-count="5"><button class="rg-nbtn {{nv.cls}}" onClick="{{nv.go}}" aria-current="{{nv.ariaCur}}"><sc-if value="{{nv.isTh}}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M3 10l9-6 9 6v10H3z"></path><path d="M9 20v-6h6v6"></path></svg></sc-if><sc-if value="{{nv.isMov}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M3 5h18v14H3z"></path><path d="M7 5v14"></path><path d="M17 5v14"></path><path d="M3 9.5h4"></path><path d="M17 9.5h4"></path><path d="M3 14.5h4"></path><path d="M17 14.5h4"></path></svg></sc-if><sc-if value="{{nv.isRew}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.3l1.1-6.2L3 9.7l6.2-.9z"></path></svg></sc-if><sc-if value="{{nv.isPro}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M3 12V4h8l10 10-8 8z"></path><path d="M7.5 8.5v.5"></path></svg></sc-if><sc-if value="{{nv.isMore}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M4 12h3"></path><path d="M10.5 12h3"></path><path d="M17 12h3"></path></svg></sc-if><span>{{nv.label}}</span></button></sc-for></nav>
+</div>
+</sc-if>
+
+
+<sc-if value="{{isRewards}}" hint-placeholder-val="{{ false }}">
+<div class="rg-screen" data-key="rewards">
+<div class="rg-top"><button class="rg-ic" onClick="{{back}}" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M20 12H5"></path><path d="M11 5l-7 7 7 7"></path></svg></button><h1 class="rg-h1 rg-grow">Rewards</h1></div>
+<div class="rg-scroll" style="padding-top:8px">
+<div class="rg-deal"><div class="rg-dealtop"></div><h2 class="rg-h2">Sign in to see your Rewards</h2><p class="rg-small rg-gray">Members earn credits on tickets and snacks, and get member-only offers.</p>
+<div style="display:flex;gap:8px"><button class="rg-btn" onClick="{{signIn}}">Sign in</button><button class="rg-btn sec" onClick="{{signIn}}">Join</button></div></div>
+<div class="rg-deal"><h2 class="rg-h2">How it works</h2><p class="rg-small">1. Book tickets or order snacks.</p><p class="rg-small">2. Earn credits on every purchase.</p><p class="rg-small">3. Use credits toward future visits.</p><button class="rg-btn sec" style="flex:none" onClick="{{goPromosFromRewards}}">View promos</button></div>
+</div>
+<nav class="rg-nav" aria-label="Main"><sc-for list="{{navItems}}" as="nv" hint-placeholder-count="5"><button class="rg-nbtn {{nv.cls}}" onClick="{{nv.go}}" aria-current="{{nv.ariaCur}}"><sc-if value="{{nv.isTh}}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M3 10l9-6 9 6v10H3z"></path><path d="M9 20v-6h6v6"></path></svg></sc-if><sc-if value="{{nv.isMov}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M3 5h18v14H3z"></path><path d="M7 5v14"></path><path d="M17 5v14"></path><path d="M3 9.5h4"></path><path d="M17 9.5h4"></path><path d="M3 14.5h4"></path><path d="M17 14.5h4"></path></svg></sc-if><sc-if value="{{nv.isRew}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.3l1.1-6.2L3 9.7l6.2-.9z"></path></svg></sc-if><sc-if value="{{nv.isPro}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M3 12V4h8l10 10-8 8z"></path><path d="M7.5 8.5v.5"></path></svg></sc-if><sc-if value="{{nv.isMore}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M4 12h3"></path><path d="M10.5 12h3"></path><path d="M17 12h3"></path></svg></sc-if><span>{{nv.label}}</span></button></sc-for></nav>
+</div>
+</sc-if>
+
+
+
+
+
+<sc-if value="{{sheetSwitch}}" hint-placeholder-val="{{ false }}">
+<div class="rg-scrim" data-key="scrim"></div>
+<section data-key="sheet" class="rg-sheet" role="dialog" aria-modal="true" aria-labelledby="sw-t">
+<div class="rg-sh-head"><div><h2 class="rg-h1" id="sw-t">Switch Showing?</h2><p class="rg-meta">Adult price, fees included</p></div></div>
+<div class="rg-sh-body">
+<div class="rg-swcard"><p class="rg-swlab">Now</p><div class="rg-swrow"><span class="rg-swt">{{swNowTitle}}</span><span class="rg-swp">{{swNowPrice}}</span></div><p class="rg-oth">{{swNowSub}}</p></div>
+<div class="rg-swcard new"><p class="rg-swlab">New</p><div class="rg-swrow"><span class="rg-swt">{{swNewTitle}}</span><span class="rg-swp">{{swNewPrice}}</span></div><p class="rg-oth">{{swNewSub}}</p></div>
+<div><span class="rg-diff {{swDiffCls}}"><sc-if value="{{swIsLess}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M12 4v16"></path><path d="M6 14l6 6 6-6"></path></svg></sc-if><sc-if value="{{swIsMore}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:butt;stroke-linejoin:miter;display:block;flex:none"><path d="M12 20V4"></path><path d="M6 10l6-6 6 6"></path></svg></sc-if>{{swDiff}}</span></div>
+<p class="rg-small">{{swNote}}</p>
+</div>
+<div class="rg-sh-foot"><button class="rg-btn" style="flex:none" onClick="{{doSwitch}}">Switch showing</button><button class="rg-btn sec" style="flex:none" onClick="{{keepCurrent}}">Keep current</button></div>
+</section>
+</sc-if>
+
+
+</div>
+</div>
+
+
+</div>
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
+  var XHTML = 'http://www.w3.org/1999/xhtml';
+
+  function look(path, scope) {
+    path = path.trim();
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    var parts = path.split('.');
+    if (!(parts[0] in scope)) throw new Error('Unknown value: ' + path);
+    var v = scope[parts[0]];
+    for (var i = 1; i < parts.length; i++) { if (v == null) return undefined; v = v[parts[i]]; }
+    return v;
+  }
+  function strip(s) { return s.replace(/\{\{|\}\}/g, ''); }
+
+  // Build real DOM from the template node, using the values in scope.
+  function build(node, scope, parent) {
+    if (node.nodeType === 3) {
+      parent.appendChild(document.createTextNode(node.textContent.replace(HOLE, function (_, p) {
+        var v = look(p, scope); return v == null ? '' : String(v);
+      })));
+      return;
+    }
+    if (node.nodeType !== 1) return;
+    var tag = node.localName, i;
+    if (tag === 'sc-if') {
+      if (look(strip(node.getAttribute('value')), scope)) for (i = 0; i < node.childNodes.length; i++) build(node.childNodes[i], scope, parent);
+      return;
+    }
+    if (tag === 'sc-for') {
+      var list = look(strip(node.getAttribute('list')), scope), as = node.getAttribute('as');
+      for (var k = 0; k < list.length; k++) {
+        var sc = Object.create(scope); sc[as] = list[k]; sc.$index = k;
+        for (i = 0; i < node.childNodes.length; i++) build(node.childNodes[i], sc, parent);
+      }
+      return;
+    }
+    var el = document.createElementNS(node.namespaceURI || XHTML, tag);
+    for (i = 0; i < node.attributes.length; i++) {
+      var name = node.attributes[i].name, val = node.attributes[i].value;
+      if (name.indexOf('hint-') === 0) continue;
+      var whole = val.match(/^\{\{\s*([^}]+?)\s*\}\}$/), v;
+      if (whole) v = look(whole[1], scope);
+      else v = val.replace(HOLE, function (_, p) { var x = look(p, scope); return x == null ? '' : String(x); });
+      if (name === 'onclick') { el.onclick = v || null; continue; }
+      if (name === 'onchange') { el.oninput = v || null; continue; }
+      if (name === 'value') { el.value = v == null ? '' : String(v); continue; }
+      if (typeof v === 'boolean') {
+        if (name.indexOf('aria-') === 0) el.setAttribute(name, v ? 'true' : 'false');
+        else if (v) el.setAttribute(name, '');
+        continue;
+      }
+      if (v == null) continue;
+      el.setAttribute(name, String(v));
+    }
+    for (i = 0; i < node.childNodes.length; i++) build(node.childNodes[i], scope, el);
+    parent.appendChild(el);
+  }
+
+  // Update the live DOM in place so scroll positions, focus and animations survive each change.
+  function same(o, n) {
+    if (o.nodeType !== n.nodeType) return false;
+    if (o.nodeType === 3) return true;
+    return o.localName === n.localName && o.namespaceURI === n.namespaceURI && (o.getAttribute('data-key') || '') === (n.getAttribute('data-key') || '') && ((o.getAttribute('class') || '').split(' ')[0] === (n.getAttribute('class') || '').split(' ')[0]);
+  }
+  function patch(o, n) {
+    if (o.nodeType === 3) { if (o.nodeValue !== n.nodeValue) o.nodeValue = n.nodeValue; return; }
+    var i, a;
+    for (i = o.attributes.length - 1; i >= 0; i--) { a = o.attributes[i].name; if (!n.hasAttribute(a)) o.removeAttribute(a); }
+    for (i = 0; i < n.attributes.length; i++) {
+      a = n.attributes[i];
+      if (o.getAttribute(a.name) !== a.value) o.setAttribute(a.name, a.value);
+    }
+    o.onclick = n.onclick; o.oninput = n.oninput;
+    if (o.localName === 'input' && o.value !== n.value) o.value = n.value;
+    morphChildren(o, n);
+  }
+  function morphChildren(a, b) {
+    var an = Array.prototype.slice.call(a.childNodes), bn = Array.prototype.slice.call(b.childNodes), i;
+    for (i = 0; i < bn.length; i++) {
+      if (!an[i]) a.appendChild(bn[i]);
+      else if (same(an[i], bn[i])) patch(an[i], bn[i]);
+      else a.replaceChild(bn[i], an[i]);
+    }
+    while (a.childNodes.length > bn.length) a.removeChild(a.lastChild);
+  }
+
+  function DCLogic(props) { this.props = props || {}; this.state = {}; }
+  DCLogic.prototype.setState = function (p) {
+    var np = typeof p === 'function' ? p(this.state) : p;
+    this.state = Object.assign({}, this.state, np);
+    if (this._sched) this._sched();
+  };
+  DCLogic.prototype.forceUpdate = function () { if (this._sched) this._sched(); };
+  window.__DCLogic = DCLogic;
+
+  window.__mount = function (Comp, tplId, mountEl) {
+    var holder = document.createElement('template');
+    holder.innerHTML = document.getElementById(tplId).textContent;
+    var tree = holder.content;
+    var inst = new Comp({}), pending = false;
+    function render() {
+      pending = false;
+      var scratch = document.createElement('div');
+      var vals = inst.renderVals();
+      for (var i = 0; i < tree.childNodes.length; i++) build(tree.childNodes[i], vals, scratch);
+      morphChildren(mountEl, scratch);
+    }
+    inst._sched = function () { if (!pending) { pending = true; Promise.resolve().then(render); } };
+    render();
+    if (inst.componentDidMount) inst.componentDidMount();
+    return inst;
+  };
+})();
+
+</script>
+<script>
+var CompA=(function(DCLogic){
+const VARIANT = 'A';
+
+const MOVIE_T = 'The Hunger Games: Sunrise on the Reaping';
+const THEATERS = [
+  { id: 'lj', name: 'Regal La Jolla', short: 'La Jolla', mi: '0.5 mi', d: 0.5 },
+  { id: 'dm', name: 'Regal Del Mar', short: 'Del Mar', mi: '2 mi', d: 2 },
+  { id: 'mm', name: 'Regal Mira Mesa', short: 'Mira Mesa', mi: '6.1 mi', d: 6.1 },
+  { id: 'rb', name: 'Regal Rancho Bernardino', short: 'Rancho Bernardino', mi: '9.4 mi', d: 9.4 }
+];
+const TH = {};
+THEATERS.forEach(function (t) { TH[t.id] = t; });
+// [theater, format, [[minutes after midnight, adult price in cents with fees], ...]]
+const RAW = [
+  ['lj', 'Standard', [[960, 1499], [1180, 1699], [1310, 1449]]],
+  ['lj', 'XD', [[1080, 1999], [1260, 1799]]],
+  ['dm', 'Standard', [[1170, 1649]]],
+  ['dm', 'Dolby', [[1020, 2099], [1200, 2099], [1320, 1899]]],
+  ['mm', 'Standard', [[1305, 1549]]],
+  ['mm', 'Recliner', [[1215, 1799]]],
+  ['rb', 'Standard', [[1185, 1549]]]
+];
+const SHOWS = [];
+const SH = {};
+RAW.forEach(function (r) {
+  r[2].forEach(function (p) {
+    const sh = { sid: r[0] + '-' + r[1] + '-' + p[0], th: r[0], fmt: r[1], t: p[0], p: p[1] };
+    SHOWS.push(sh);
+    SH[sh.sid] = sh;
+  });
+});
+const DATES = [
+  { k: 'today', label: 'Today' }, { k: 'tue', label: 'Tue' }, { k: 'wed', label: 'Wed' },
+  { k: 'thu', label: 'Thu' }, { k: 'fri', label: 'Fri' }, { k: 'sat', label: 'Sat' }, { k: 'sun', label: 'Sun' }
+];
+const MOVIES = [
+  { id: 'hg', name: MOVIE_T, rating: 'PG-13', run: '2h 38m', grad: 'linear-gradient(51.5deg,#FF6900,#FFA300)', real: true },
+  { id: 'mh', name: 'Midnight Harbor', rating: 'PG-13', run: '1h 52m', grad: 'linear-gradient(51.5deg,#8C32FF,#00ACD0)' },
+  { id: 'll', name: 'The Last Lantern', rating: 'PG', run: '1h 41m', grad: 'linear-gradient(51.5deg,#2BB673,#00ACD0)' },
+  { id: 'pm', name: 'Paper Moon Heist', rating: 'R', run: '2h 04m', grad: 'linear-gradient(51.5deg,#F00064,#8C32FF)' },
+  { id: 'rw', name: 'Run Wild', rating: 'PG', run: '1h 36m', grad: 'linear-gradient(51.5deg,#FFA300,#2BB673)' },
+  { id: 'em', name: 'Echoes of Mars', rating: 'PG-13', run: '2h 11m', grad: 'linear-gradient(51.5deg,#00ACD0,#8C32FF)' }
+];
+const FOODS = [
+  { id: 'pop-l', name: 'Large popcorn', p: 949 },
+  { id: 'pop-m', name: 'Medium popcorn', p: 849 },
+  { id: 'drink', name: 'Fountain drink', p: 629 },
+  { id: 'water', name: 'Bottled water', p: 399 },
+  { id: 'candy', name: 'Candy box', p: 499 }
+];
+const ROWS = ['E', 'F', 'G', 'H', 'J'];
+const ACC = ['E7', 'E14'];
+const FORCE_OPEN = ['G8', 'G9', 'G10', 'G11', 'G12', 'G13'];
+// Seats another guest books after you leave this showing and come back (second visit)
+const LATER = { 'lj-Standard-1310': ['G10'] };
+
+const usd = function (c) { return '$' + (c / 100).toFixed(2); };
+const T = function (m) {
+  const h = Math.floor(m / 60), mm = m % 60;
+  return ((h + 11) % 12 + 1) + ':' + (mm < 10 ? '0' : '') + mm + (h >= 12 ? 'pm' : 'am');
+};
+const dlabel = function (k) { const d = DATES.filter(function (x) { return x.k === k; })[0]; return d ? d.label : 'Today'; };
+const keyOf = function (c) { return c.sid + '|' + c.date; };
+const hashS = function (str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  h ^= h >>> 15; h = Math.imul(h, 2246822507); h ^= h >>> 13; h = Math.imul(h, 3266489909); h ^= h >>> 16;
+  return h >>> 0;
+};
+const isTaken = function (sid, seat, visits) {
+  if (LATER[sid] && (visits[sid] || 0) >= 2 && LATER[sid].indexOf(seat) >= 0) return true;
+  if (FORCE_OPEN.indexOf(seat) >= 0) return false;
+  return hashS(sid + seat) % 100 < 26;
+};
+const seatSort = function (a, b) {
+  const ra = ROWS.indexOf(a.charAt(0)), rb = ROWS.indexOf(b.charAt(0));
+  return ra - rb || parseInt(a.slice(1), 10) - parseInt(b.slice(1), 10);
+};
+const showsFor = function (date, nowMin) {
+  return SHOWS.filter(function (x) { return date !== 'today' || x.t >= nowMin; });
+};
+const mmss = function (sec) { const m = Math.floor(sec / 60), s = sec % 60; return m + ':' + (s < 10 ? '0' : '') + s; };
+const plural = function (n, one, many) { return n + ' ' + (n === 1 ? one : many); };
+const QR = (function () {
+  const out = [];
+  for (let r = 0; r < 21; r++) {
+    for (let c = 0; c < 21; c++) {
+      const f = function (r0, c0) {
+        const rr = r - r0, cc = c - c0;
+        if (rr < 0 || rr > 6 || cc < 0 || cc > 6) return null;
+        return rr === 0 || rr === 6 || cc === 0 || cc === 6 || (rr >= 2 && rr <= 4 && cc >= 2 && cc <= 4);
+      };
+      let v = f(0, 0);
+      if (v === null) v = f(0, 14);
+      if (v === null) v = f(14, 0);
+      if (v === null) {
+        if ((r === 7 && c < 8) || (c === 7 && r < 8) || (r === 7 && c > 12) || (c === 13 && r < 8) || (r === 13 && c < 8) || (c === 7 && r > 12)) v = false;
+        else v = ((r * 37 + c * 61 + r * c * 7) % 5) < 2;
+      }
+      out.push({ cls: v ? 'b' : '' });
+    }
+  }
+  return out;
+})();
+
+function initialState() {
+  return {
+    screen: 'home', origin: 'home', movieChosen: false, date: 'today', nowMin: 930,
+    expanded: { lj: true, dm: false, mm: false, rb: false },
+    compareOn: true, cmp: [], cmpSel: null,
+    sel: null, picked: [], adult: 1, child: 0, senior: 0,
+    sheet: null, switchTarget: null, prev: null, justSwitched: false, visits: {}, seatNote: null,
+    payReady: false, holdEnd: null, email: '', voucherOpen: false, voucher: '', voucherMsg: '',
+    food: {}, foodDraft: {}, toast: null, toastAct: null, promoOpen: false, code: 'RC-4827-91'
+  };
+}
+
+// ---------- preset states (used by the jump list and by the flow overview thumbnails)
+const LJ7 = 'lj-Standard-1180', LJ950 = 'lj-Standard-1310', DM730 = 'dm-Standard-1170',
+  MM945 = 'mm-Standard-1305', MM815 = 'mm-Recliner-1215';
+const ci = function (sid, seats) { return { sid: sid, date: 'today', seats: seats || [] }; };
+const bk = function (x) { return Object.assign({ movieChosen: true, origin: 'movies', screen: 'time' }, x || {}); };
+const seated = function (x) {
+  const v = {}; v[LJ7] = 1;
+  return bk(Object.assign({ screen: 'seats', sel: { sid: LJ7, date: 'today' }, adult: 3, picked: ['G9', 'G10', 'G11'], visits: v }, x || {}));
+};
+const PRESETS = {
+  'home': function () { return {}; },
+  'movies': function () { return { screen: 'movies' }; },
+  'time': function () { return bk(); },
+  'time-empty': function () { return bk({ nowMin: 1380 }); },
+  'seats': function () { return seated(); },
+  'seats-partial': function () { return seated({ picked: ['G9', 'G10'] }); },
+  'pay': function () { return seated({ screen: 'pay', payReady: true, holdEnd: Date.now() + 462000 }); },
+  'food': function () { return seated({ screen: 'food', payReady: true, holdEnd: Date.now() + 441000, foodDraft: { 'pop-l': 1, 'drink': 2 } }); },
+  'expired': function () { return seated({ screen: 'pay', payReady: true, holdEnd: Date.now() - 1000 }); },
+  'done': function () { return seated({ screen: 'done', email: 'you@example.com' }); },
+  'promos': function () { return { screen: 'promos' }; },
+  'rewards': function () { return { screen: 'rewards' }; },
+  'a-time-none': function () { return bk({ compareOn: true }); },
+  'a-time-1': function () { return bk({ cmp: [ci(LJ7)] }); },
+  'a-time-3': function () { return bk({ cmp: [ci(LJ7), ci(DM730), ci(LJ950)], expanded: { lj: true, dm: true, mm: true, rb: false } }); },
+  'a-time-off': function () { return bk({ compareOn: false, sel: { sid: LJ7, date: 'today' } }); },
+  'a-sheet-1': function () { return bk({ cmp: [ci(LJ7)], sheet: 'compare' }); },
+  'a-sheet-3': function () { return bk({ cmp: [ci(LJ7), ci(LJ950), ci(MM815)], sheet: 'compare', cmpSel: LJ7 + '|today' }); },
+  'a-sheet-empty': function () { return bk({ cmp: [], sheet: 'compare' }); },
+  'a-save': function () { return seated({ cmp: [ci(LJ7, ['G9', 'G10', 'G11']), ci(LJ950)], sheet: 'compare', cmpSel: LJ7 + '|today' }); },
+  'a-seats': function () { return seated({ cmp: [ci(LJ7), ci(LJ950)] }); },
+  'a-restored': function () {
+    return seated({ cmp: [ci(LJ7, ['G9', 'G10', 'G11']), ci(LJ950)], visits: { 'lj-Standard-1180': 2, 'lj-Standard-1310': 1 }, seatNote: { kind: 'info', text: 'Your saved seats for this showing are selected.' } });
+  },
+  'a-unavail': function () {
+    return seated({
+      sel: { sid: LJ950, date: 'today' }, picked: ['G9', 'G11'], cmp: [ci(LJ7), ci(LJ950, ['G9', 'G11'])], visits: { 'lj-Standard-1310': 2 },
+      seatNote: { kind: 'warn', text: 'Seat G10 was just taken by another guest. Your other saved seats are selected. Pick 1 more.' }
+    });
+  },
+  'b-seats': function () { return seated(); },
+  'b-switch': function () { return seated({ sheet: 'switch', switchTarget: LJ950 }); },
+  'b-switch-theater': function () { return seated({ sheet: 'switch', switchTarget: MM945 }); },
+  'b-keep': function () { return seated({ toast: 'Kept your current showing. Your seats are unchanged.' }); },
+  'b-after': function () {
+    const v = {}; v[LJ950] = 1;
+    return seated({ sel: { sid: LJ950, date: 'today' }, picked: [], prev: { sid: LJ7, date: 'today' }, justSwitched: true, visits: v });
+  }
+};
+const PRESET_LIST = VARIANT === 'A' ? [
+  ['home', '0', 'Home'], ['movies', '0a', 'Pick movie'],
+  ['a-time-none', '1', 'Day & time, Compare ON'], ['a-time-1', '1a', 'One showing added'], ['a-time-3', '1b', 'Three added (max)'], ['a-time-off', '1c', 'Compare OFF'], ['time-empty', '1d', 'No more showings today'],
+  ['a-sheet-3', '2', 'Compare sheet, 3 showings'], ['a-sheet-1', '2a', 'Compare sheet, 1 showing'], ['a-sheet-empty', '2b', 'Compare sheet, empty'], ['a-save', '2c', 'After Save Seats'],
+  ['a-seats', '3', 'Seats, Compare (2)'], ['seats-partial', '3a', 'Seats partly chosen'], ['a-restored', '3b', 'Saved seats found again'], ['a-unavail', '3c', 'Saved seat now taken'],
+  ['pay', '4', 'Confirm & pay'], ['food', '4a', 'Food menu'], ['expired', '4b', 'Seat hold expired'], ['done', '5', 'Confirmation'], ['promos', '6', 'Promos'], ['rewards', '6a', 'Rewards']
+] : [
+  ['home', '0', 'Home'], ['movies', '0a', 'Pick movie'],
+  ['time', '1', 'Day & time'], ['time-empty', '1a', 'No more showings today'],
+  ['b-seats', '2', 'Seats, Other options'], ['seats-partial', '2a', 'Seats partly chosen'],
+  ['b-switch', '3', 'Switch sheet'], ['b-switch-theater', '3a', 'Switch, other theatre'], ['b-keep', '3b', 'Keep current'], ['b-after', '4', 'After switching'],
+  ['pay', '5', 'Confirm & pay'], ['food', '5a', 'Food menu'], ['expired', '5b', 'Seat hold expired'], ['done', '6', 'Confirmation'], ['promos', '7', 'Promos'], ['rewards', '7a', 'Rewards']
+];
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = initialState();
+  }
+  componentDidMount() {
+    this._iv = setInterval(() => {
+      const s = this.state;
+      if ((s.screen === 'pay' || s.screen === 'food') && s.holdEnd) this.forceUpdate();
+    }, 1000);
+  }
+  componentWillUnmount() {
+    clearInterval(this._iv);
+    clearTimeout(this._tt);
+  }
+
+  nTickets(s) { s = s || this.state; return s.adult + s.child + s.senior; }
+  say(msg, act) {
+    clearTimeout(this._tt);
+    this.setState({ toast: msg, toastAct: act || null });
+    this._tt = setTimeout(() => this.setState({ toast: null, toastAct: null }), 4000);
+  }
+  go(screen) {
+    this.setState({ screen: screen, sheet: null, switchTarget: null, toast: null, toastAct: null, justSwitched: false, seatNote: screen === 'seats' ? this.state.seatNote : null });
+  }
+  back() {
+    const s = this.state;
+    if (s.screen === 'time') return this.go(s.origin === 'movies' ? 'movies' : 'home');
+    if (s.screen === 'seats') return this.go('time');
+    if (s.screen === 'pay') return this.go('seats');
+    if (s.screen === 'food') return this.go('pay');
+    return this.go('home');
+  }
+  restart() {
+    clearTimeout(this._tt);
+    this.setState(initialState());
+  }
+  jump(k) {
+    clearTimeout(this._tt);
+    this.setState(Object.assign(initialState(), PRESETS[k]()));
+  }
+  openMovie(extra) {
+    const s = this.state;
+    this.setState(Object.assign({
+      movieChosen: true, origin: s.screen === 'movies' ? 'movies' : (s.screen === 'time' ? s.origin : 'home'),
+      screen: 'time', sheet: null, toast: null, toastAct: null
+    }, extra || {}));
+  }
+  pickMovie(m) {
+    if (m.real) return this.openMovie();
+    this.say('Showtimes for ' + m.name + ' are not part of this prototype. Try ' + MOVIE_T + '.');
+  }
+  tapTime(sid) {
+    const s = this.state;
+    if (VARIANT === 'A' && s.compareOn) this.toggleCmp(sid);
+    else this.pickShowing(sid, s.date);
+  }
+  pickShowing(sid, date) {
+    const s = this.state;
+    const same = s.sel && s.sel.sid === sid && s.sel.date === date;
+    const v = Object.assign({}, s.visits); v[sid] = (v[sid] || 0) + 1;
+    const patch = { sel: { sid: sid, date: date }, screen: 'seats', sheet: null, visits: v, toast: null, toastAct: null, justSwitched: false, seatNote: null };
+    if (!same) Object.assign(patch, { picked: [], prev: null, payReady: false, holdEnd: null });
+    this.setState(patch);
+  }
+  toggleCmp(sid) {
+    const s = this.state;
+    const k = sid + '|' + s.date;
+    const has = s.cmp.some(function (c) { return keyOf(c) === k; });
+    if (has) {
+      this.setState({ cmp: s.cmp.filter(function (c) { return keyOf(c) !== k; }), cmpSel: s.cmpSel === k ? null : s.cmpSel });
+      return;
+    }
+    if (s.cmp.length >= 3) { this.say('Compare up to 3. Remove one to add another.'); return; }
+    this.setState({ cmp: s.cmp.concat([{ sid: sid, date: s.date, seats: [] }]) });
+  }
+  removeCmp(k) {
+    const s = this.state;
+    this.setState({ cmp: s.cmp.filter(function (c) { return keyOf(c) !== k; }), cmpSel: s.cmpSel === k ? null : s.cmpSel });
+  }
+  confirmShowing() {
+    const s = this.state;
+    if (!s.cmpSel) return;
+    const it = s.cmp.filter(function (c) { return keyOf(c) === s.cmpSel; })[0];
+    if (!it) return;
+    if (s.sel && s.sel.sid === it.sid && s.sel.date === it.date) { this.setState({ sheet: null, screen: 'seats' }); return; }
+    const n = this.nTickets();
+    const v = Object.assign({}, s.visits); v[it.sid] = (v[it.sid] || 0) + 1;
+    let seats = it.seats.slice(0, n), note = null, cmp = s.cmp;
+    if (seats.length) {
+      const lost = (LATER[it.sid] && v[it.sid] >= 2) ? seats.filter(function (x) { return LATER[it.sid].indexOf(x) >= 0; }) : [];
+      if (lost.length) {
+        seats = seats.filter(function (x) { return lost.indexOf(x) < 0; });
+        note = { kind: 'warn', text: (lost.length > 1 ? 'Seats ' : 'Seat ') + lost.join(', ') + (lost.length > 1 ? ' were' : ' was') + ' just taken by another guest. Your other saved seats are selected. Pick ' + lost.length + ' more.' };
+        cmp = s.cmp.map(function (c) { return keyOf(c) === s.cmpSel ? Object.assign({}, c, { seats: seats }) : c; });
+      } else {
+        note = { kind: 'info', text: 'Your saved seats for this showing are selected.' };
+      }
+    }
+    this.setState({ sel: { sid: it.sid, date: it.date }, picked: seats, cmp: cmp, visits: v, sheet: null, screen: 'seats', seatNote: note, payReady: false, holdEnd: null, justSwitched: false });
+  }
+  saveSeats() {
+    const s = this.state;
+    if (!s.sel || !s.picked.length) return;
+    const k = keyOf(s.sel);
+    const cmp = s.cmp.slice();
+    const i = cmp.findIndex(function (c) { return keyOf(c) === k; });
+    const seats = s.picked.slice().sort(seatSort);
+    if (i >= 0) cmp[i] = Object.assign({}, cmp[i], { seats: seats });
+    else if (cmp.length < 3) cmp.push({ sid: s.sel.sid, date: s.sel.date, seats: seats });
+    else { this.say('Compare is full. Remove a showing first.'); return; }
+    this.setState({ cmp: cmp, cmpSel: k, sheet: 'compare', seatNote: null });
+  }
+  toggleSeat(label) {
+    const s = this.state;
+    const n = this.nTickets();
+    const p = s.picked.slice();
+    const i = p.indexOf(label);
+    if (i >= 0) { p.splice(i, 1); this.setState({ picked: p, seatNote: null, payReady: false, holdEnd: null }); return; }
+    if (p.length >= n) {
+      this.setState({ seatNote: { kind: 'warn', text: 'You have picked all ' + n + ' seats. Tap a selected seat to swap it, or add a ticket.' } });
+      return;
+    }
+    p.push(label); p.sort(seatSort);
+    this.setState({ picked: p, seatNote: null, payReady: false, holdEnd: null });
+  }
+  stepper(type, d) {
+    const s = this.state;
+    const c = s[type] + d;
+    if (c < 0) return;
+    const tot = this.nTickets() + d;
+    if (tot < 1 || tot > 8) return;
+    const patch = { payReady: false, holdEnd: null, seatNote: null };
+    patch[type] = c;
+    if (s.picked.length > tot) {
+      const p = s.picked.slice(); const removed = p.splice(tot);
+      patch.picked = p;
+      patch.seatNote = { kind: 'info', text: (removed.length > 1 ? 'Seats ' : 'Seat ') + removed.join(', ') + ' removed to match your ' + plural(tot, 'ticket', 'tickets') + '.' };
+    }
+    this.setState(patch);
+  }
+  continuePay() {
+    const s = this.state;
+    if (s.picked.length !== this.nTickets()) return;
+    this.setState({ screen: 'pay', sheet: null, payReady: true, holdEnd: Date.now() + 480000, seatNote: null });
+  }
+  openSwitch(sid) { this.setState({ switchTarget: sid, sheet: 'switch' }); }
+  doSwitch() {
+    const s = this.state;
+    const t = SH[s.switchTarget];
+    if (!t || !s.sel) return;
+    const v = Object.assign({}, s.visits); v[t.sid] = (v[t.sid] || 0) + 1;
+    this.setState({ prev: { sid: s.sel.sid, date: s.sel.date }, sel: { sid: t.sid, date: s.sel.date }, picked: [], sheet: null, switchTarget: null, justSwitched: true, seatNote: null, payReady: false, holdEnd: null, visits: v });
+  }
+  keepCurrent() {
+    this.setState({ sheet: null, switchTarget: null });
+    this.say('Kept your current showing. Your seats are unchanged.');
+  }
+  pickAgain() {
+    this.setState({ screen: 'seats', picked: [], payReady: false, holdEnd: null, seatNote: null, sheet: null });
+  }
+  pay() { this.setState({ screen: 'done', holdEnd: null, sheet: null }); }
+  openFood() { this.setState({ screen: 'food', foodDraft: Object.assign({}, this.state.food) }); }
+  foodStep(id, d) {
+    const dr = Object.assign({}, this.state.foodDraft);
+    dr[id] = Math.max(0, (dr[id] || 0) + d);
+    this.setState({ foodDraft: dr });
+  }
+  commitFood() { this.setState({ screen: 'pay', food: Object.assign({}, this.state.foodDraft) }); }
+  expireHold() {
+    if (this.state.holdEnd) this.setState({ holdEnd: Date.now() - 1 });
+    else this.say('Continue to Confirm & pay first, then the hold can expire.');
+  }
+
+  renderVals() {
+    const s = this.state, self = this, A = VARIANT === 'A';
+    const n = this.nTickets(s);
+    const cur = s.sel ? SH[s.sel.sid] : null;
+    const curTh = cur ? TH[cur.th] : null;
+    const selDate = s.sel ? dlabel(s.sel.date) : 'Today';
+    const now = Date.now();
+    const price = cur ? cur.p : 0;
+    const prices = { adult: price, child: price - 400, senior: price - 300 };
+    const ticketTotal = n ? s.adult * prices.adult + s.child * prices.child + s.senior * prices.senior : 0;
+    const picked = s.picked;
+
+    // ----- progress bar
+    const curStep = { movies: 1, time: 2, seats: 3, pay: 4, food: 4 }[s.screen] || 0;
+    // In Prototype A, opening the compare sheet means choosing showings again, so the bar sits on Day & time
+    const cmpOpen = A && s.sheet === 'compare';
+    const curStepShown = cmpOpen ? 2 : curStep;
+    const reached = Math.max(curStepShown, !s.movieChosen ? 1 : (s.payReady ? 4 : (s.sel ? 3 : 2)));
+    const stepNames = ['Pick movie', 'Day & time', 'Select seats', 'Confirm & pay'];
+    const stepGo = ['movies', 'time', 'seats', 'pay'];
+    const steps = stepNames.map(function (label, i) {
+      const k = i + 1, isCur = k === curStepShown, isDone = !isCur && k < curStepShown, isAhead = !isCur && k > curStepShown && k <= reached;
+      return {
+        n: k, label: label, isDone: isDone, isNum: !isDone, disabled: k > reached,
+        cls: isCur ? 'cur' : (isDone ? 'done' : (isAhead ? 'ahead' : 'future')),
+        ariaCur: isCur ? 'step' : 'false',
+        aria: 'Step ' + k + ' of 4: ' + label + (isCur ? ', current step' : (isDone ? ', completed' : (isAhead ? ', visited' : ', not available yet'))),
+        lcls: k === 1 ? 'none' : (k <= reached ? 'on' : ''), rcls: k === 4 ? 'none' : (k + 1 <= reached ? 'on' : ''),
+        tap: function () { self.go(stepGo[i]); }
+      };
+    });
+
+    // ----- shared lists
+    const movies = MOVIES.map(function (m) {
+      return {
+        title: m.name, meta: m.rating + ' | ' + m.run, grad: m.grad, aria: m.name + ', ' + m.rating + ', ' + m.run,
+        chosen: !!(m.real && s.movieChosen), pick: function () { self.pickMovie(m); }
+      };
+    });
+    const nav = [
+      ['Theatres', 'isTh', function () { self.say('Theatres is not part of this prototype.', 'movies'); }],
+      ['Movies', 'isMov', function () { self.go('movies'); }],
+      ['Rewards', 'isRew', function () { self.go('rewards'); }],
+      ['Promos', 'isPro', function () { self.go('promos'); }],
+      ['More', 'isMore', function () { self.say('More is not part of this prototype.', 'movies'); }]
+    ];
+    const navItems = nav.map(function (x) {
+      const on = (x[0] === 'Movies' && (s.screen === 'movies' || s.screen === 'home')) || (x[0] === 'Rewards' && s.screen === 'rewards') || (x[0] === 'Promos' && s.screen === 'promos');
+      const o = { label: x[0], cls: on ? 'on' : '', ariaCur: on ? 'page' : 'false', go: x[2], isTh: false, isMov: false, isRew: false, isPro: false, isMore: false };
+      o[x[1]] = true;
+      return o;
+    });
+
+    // ----- day & time
+    const vis = showsFor(s.date, s.nowMin);
+    const noToday = s.date === 'today' && vis.length === 0;
+    const cmpFull = A && s.cmp.length >= 3;
+    const inCmp = {};
+    s.cmp.forEach(function (c) { inCmp[keyOf(c)] = true; });
+    const selKey = s.sel ? keyOf(s.sel) : null;
+    const cmpMode = A && s.compareOn;
+    const dates = DATES.map(function (d) {
+      return { label: d.label, on: s.date === d.k, cls: s.date === d.k ? 'on' : '', pick: function () { self.setState({ date: d.k }); } };
+    });
+    const theaters = THEATERS.map(function (t) {
+      const list = vis.filter(function (x) { return x.th === t.id; });
+      const fmts = [];
+      RAW.forEach(function (r) { if (r[0] === t.id && fmts.indexOf(r[1]) < 0) fmts.push(r[1]); });
+      const groups = fmts.map(function (f) {
+        const pills = list.filter(function (x) { return x.fmt === f; }).sort(function (a, b) { return a.t - b.t; }).map(function (x) {
+          const k = x.sid + '|' + s.date;
+          const on = cmpMode ? !!inCmp[k] : selKey === k;
+          const dim = cmpMode && !inCmp[k] && cmpFull;
+          return {
+            time: T(x.t), on: on, cls: 'rg-time' + (on ? ' on' : '') + (dim ? ' dim' : ''),
+            aria: T(x.t) + ' ' + f + ' at ' + t.short + (on ? (cmpMode ? ', added to compare' : ', selected') : ''),
+            tap: function () { self.tapTime(x.sid); }
+          };
+        });
+        return { fmt: f, pills: pills };
+      }).filter(function (g) { return g.pills.length > 0; });
+      const addedCount = list.filter(function (x) { return !!inCmp[x.sid + '|' + s.date]; }).length;
+      const addedHere = addedCount > 0;
+      const expanded = !!s.expanded[t.id];
+      return {
+        name: t.name, dist: t.mi, formatsText: fmts.join(', '), expanded: expanded, collapsed: !expanded,
+        noShows: list.length === 0, groups: groups,
+        toggleAria: (expanded ? 'Collapse ' : 'Expand ') + t.name,
+        toggle: function () { const e = Object.assign({}, s.expanded); e[t.id] = !e[t.id]; self.setState({ expanded: e }); },
+        showCmp: cmpMode, cmpAdded: addedHere, cmpPlus: !addedHere && !cmpFull,
+        cmpLabel: addedHere ? addedCount + ' added' : (cmpFull ? 'Compare up to 3' : 'Compare'),
+        cmpCls: addedHere ? 'added' : (cmpFull ? 'full' : ''),
+        cmpAria: addedHere ? addedCount + ' added to compare at ' + t.short + '. Open compare' : (cmpFull ? 'Compare up to 3. Remove one to add another' : 'Compare showings at ' + t.name),
+        cmpTap: function () {
+          if (addedHere) self.setState({ sheet: 'compare' });
+          else if (cmpFull) self.say('Compare up to 3. Remove one to add another.');
+          else { const e = Object.assign({}, s.expanded); e[t.id] = true; self.setState({ expanded: e }); self.say('Tap a time to add it to Compare.'); }
+        }
+      };
+    });
+
+    // ----- seats and tickets
+    const types = [['adult', 'Adult'], ['child', 'Child'], ['senior', 'Senior']].map(function (x) {
+      const k = x[0], nm = x[1];
+      return {
+        name: nm, price: usd(prices[k]), count: s[k], minusOff: s[k] <= 0 || n <= 1, plusOff: n >= 8,
+        minusAria: 'Remove one ' + nm.toLowerCase() + ' ticket', plusAria: 'Add one ' + nm.toLowerCase() + ' ticket',
+        minus: function () { self.stepper(k, -1); }, plus: function () { self.stepper(k, 1); }
+      };
+    });
+    const lines = types.filter(function (t) { return t.count > 0; }).map(function (t) {
+      return { left: t.count + ' ' + t.name.toLowerCase() + (t.count > 1 ? ' tickets' : ' ticket'), right: t.price + ' x' + t.count };
+    });
+    const payLines = types.filter(function (t) { return t.count > 0; }).map(function (t) {
+      const k = t.name.toLowerCase();
+      return { left: t.count + ' ' + k + (t.count > 1 ? ' tickets' : ' ticket'), right: usd(t.count * prices[k]) };
+    });
+    let foodTotal = 0;
+    FOODS.forEach(function (f) {
+      const q = s.food[f.id] || 0;
+      if (q > 0) { foodTotal += q * f.p; payLines.push({ left: q + ' x ' + f.name, right: usd(q * f.p) }); }
+    });
+    const seatRows = ROWS.map(function (r) {
+      const mk = function (num) {
+        const lab = r + num;
+        const isSel = picked.indexOf(lab) >= 0;
+        const taken = !isSel && !!cur && isTaken(cur.sid, lab, s.visits);
+        const acc = ACC.indexOf(lab) >= 0;
+        return {
+          num: num, taken: taken, sel: isSel, isSel: isSel, isTaken: taken, isAcc: acc && !isSel && !taken, isNum: !isSel && !taken && !acc,
+          cls: (acc ? 'acc ' : '') + (isSel ? 'sel' : (taken ? 'taken' : '')),
+          aria: 'Seat ' + lab + ', ' + (isSel ? 'selected' : (taken ? 'taken' : (acc ? 'accessible, available' : 'available'))),
+          tap: function () { self.toggleSeat(lab); }
+        };
+      };
+      return { row: r, left: [7, 8, 9, 10].map(mk), right: [11, 12, 13, 14].map(mk) };
+    });
+    const remaining = n - picked.length;
+    const hasNote = !!s.seatNote;
+    const cmpCount = s.cmp.length;
+    const cmpBar = A && cmpCount >= 1;
+
+    // ----- compare sheet (A)
+    const items = s.cmp.map(function (c) { return { c: c, sh: SH[c.sid] }; }).sort(function (a, b) { return a.sh.p - b.sh.p || a.sh.t - b.sh.t; });
+    const minP = items.length ? Math.min.apply(null, items.map(function (i) { return i.sh.p; })) : 0;
+    const cmpCards = items.map(function (it) {
+      const c = it.c, sh = it.sh, k = keyOf(c), t = TH[sh.th], isSel = s.cmpSel === k;
+      const tags = [];
+      if (items.length >= 2 && sh.p === minP) tags.push({ text: 'Lowest price', cls: 't-low' });
+      if (sh.fmt === 'Recliner') tags.push({ text: 'Recliner', cls: 't-rec' });
+      if (sh.fmt === 'XD' || sh.fmt === 'Dolby') tags.push({ text: 'Premium', cls: 't-prem' });
+      return {
+        title: sh.fmt + ' | ' + T(sh.t), loc: t.short + ' | ' + t.mi + (c.date !== 'today' ? ' | ' + dlabel(c.date) : ''), price: usd(sh.p), tags: tags,
+        hasSeats: c.seats.length > 0, seatsText: 'Seats saved: ' + c.seats.join(', '),
+        isSel: isSel, cls: isSel ? 'on' : '', selCls: isSel ? 'on' : '', selLabel: isSel ? 'Selected' : 'Select',
+        pick: function () { self.setState({ cmpSel: isSel ? null : k }); },
+        remove: function () { self.removeCmp(k); },
+        removeAria: 'Remove ' + sh.fmt + ' ' + T(sh.t) + ' at ' + t.short + ' from compare'
+      };
+    });
+    let cmpWarn = false, cmpWarnText = '';
+    if (A && s.sheet === 'compare' && s.screen === 'seats' && s.cmpSel && s.sel && s.cmpSel !== keyOf(s.sel) && picked.length > 0) {
+      const curItem = s.cmp.filter(function (c) { return keyOf(c) === keyOf(s.sel); })[0];
+      const saved = curItem ? curItem.seats.join(',') : '';
+      if (picked.join(',') !== saved) {
+        cmpWarn = true;
+        cmpWarnText = 'Switching will clear your unsaved seats (' + picked.join(', ') + '). Close this sheet and tap Save Seats first to keep them.';
+      }
+    }
+
+    // ----- alternatives and switch sheet (B)
+    let altRows = [], altLowest = false;
+    if (!A && cur) {
+      const list = showsFor(s.sel.date, s.nowMin).filter(function (x) { return x.sid !== cur.sid && Math.abs(x.t - cur.t) <= 150; })
+        .map(function (x) { return { sh: x, diff: x.p - cur.p }; });
+      list.sort(function (a, b) { return a.diff - b.diff || TH[a.sh.th].d - TH[b.sh.th].d || a.sh.t - b.sh.t; });
+      let pinned = null;
+      if (s.prev && s.prev.date === s.sel.date) pinned = list.filter(function (x) { return x.sh.sid === s.prev.sid; })[0] || null;
+      const rows = pinned ? [pinned] : [];
+      list.forEach(function (x) { if (rows.length < 3 && x !== pinned) rows.push(x); });
+      altLowest = !list.some(function (x) { return x.diff < 0; });
+      altRows = rows.map(function (x) {
+        const less = x.diff < 0, same = x.diff === 0;
+        const amt = usd(Math.abs(x.diff));
+        return {
+          title: T(x.sh.t) + ' - ' + x.sh.fmt, sub: TH[x.sh.th].short,
+          diff: same ? 'Same price' : (amt + (less ? ' less' : ' more')), cls: less ? 'less' : 'more', isLess: less, isMore: !less,
+          aria: 'Switch to ' + T(x.sh.t) + ' ' + x.sh.fmt + ' at ' + TH[x.sh.th].short + ', ' + (same ? 'same price' : amt + (less ? ' less' : ' more')),
+          open: function () { self.openSwitch(x.sh.sid); }
+        };
+      });
+    }
+    const tgt = s.switchTarget ? SH[s.switchTarget] : null;
+    let swNewTitle = '', swNewPrice = '', swNewSub = '', swDiff = '', swIsLess = false, swIsMore = false;
+    if (tgt && cur) {
+      const d = tgt.p - cur.p;
+      swNewTitle = tgt.fmt + ' - ' + T(tgt.t); swNewPrice = usd(tgt.p); swNewSub = TH[tgt.th].name + ' | ' + TH[tgt.th].mi + ' away';
+      swIsLess = d < 0; swIsMore = d > 0;
+      swDiff = d === 0 ? 'Same price' : (usd(Math.abs(d) * n) + (d < 0 ? ' less' : ' more') + ' for ' + (s.adult === n ? plural(n, 'adult', 'adults') : plural(n, 'ticket', 'tickets')));
+    }
+    const adultsOnly = s.adult === n;
+
+    // ----- toast, hold, expiry
+    const holdLeft = s.holdEnd ? Math.max(0, Math.ceil((s.holdEnd - now) / 1000)) : 480;
+    const isExpired = (s.screen === 'pay' || s.screen === 'food') && s.holdEnd !== null && now >= s.holdEnd;
+    const draftTotal = FOODS.reduce(function (t, f) { return t + (s.foodDraft[f.id] || 0) * f.p; }, 0);
+    const foodRows = FOODS.map(function (f) {
+      const q = s.foodDraft[f.id] || 0;
+      return {
+        name: f.name, price: usd(f.p), qty: q, minusOff: q <= 0,
+        minusAria: 'Remove one ' + f.name.toLowerCase(), plusAria: 'Add one ' + f.name.toLowerCase(),
+        minus: function () { self.foodStep(f.id, -1); }, plus: function () { self.foodStep(f.id, 1); }
+      };
+    });
+    const clocks = [['3:30 pm', 930], ['8:30 pm', 1230], ['11:00 pm', 1380]].map(function (c) {
+      return { label: c[0], on: s.nowMin === c[1], cls: s.nowMin === c[1] ? 'on' : '', go: function () { self.setState({ nowMin: c[1] }); } };
+    });
+    const presets = PRESET_LIST.map(function (p) { return { id: VARIANT + p[1], label: p[2], go: function () { self.jump(p[0]); } }; });
+
+    return {
+      showControls: this.props.showControls !== false,
+      // chrome
+      hasToast: !!s.toast, toastText: s.toast || '', hasToastAct: !!s.toastAct, toastActLabel: 'Browse movies',
+      toastActGo: function () { self.go('movies'); },
+      showProgress: s.movieChosen && curStepShown > 0, steps: steps, progCls: cmpOpen ? 'over' : '',
+      isHome: s.screen === 'home', isMovies: s.screen === 'movies', isTime: s.screen === 'time', isSeats: s.screen === 'seats',
+      isPay: s.screen === 'pay', isFood: s.screen === 'food', isDone: s.screen === 'done', isPromos: s.screen === 'promos', isRewards: s.screen === 'rewards',
+      back: function () { self.back(); },
+      movies: movies, navItems: navItems,
+      signIn: function () { self.say('Sign in is not part of this prototype. Continue as a guest.'); },
+      signInRewards: function () { self.say('Sign in is not part of this prototype. Continue as a guest.'); },
+      goPromos: function () { self.go('promos'); },
+      goRewards: function () { self.go('rewards'); },
+      goPromosFromRewards: function () { self.go('promos'); },
+      // day & time
+      movieTitle: MOVIE_T, movieMeta: 'PG-13 | 2h 38m', dateLabel: dlabel(s.date), dates: dates, theaters: theaters,
+      noToday: noToday, nextDateLabel: 'Tue', showNext: function () { self.setState({ date: 'tue' }); },
+      compareOn: s.compareOn, compareLabel: 'Compare mode: ' + (s.compareOn ? 'ON' : 'OFF'), toggleCls: s.compareOn ? 'on' : '',
+      toggleCompare: function () { self.setState({ compareOn: !s.compareOn }); },
+      cmpBar: cmpBar, cmpCount: cmpCount, cmpBarAria: 'Open compare, ' + plural(cmpCount, 'showing', 'showings') + ' added',
+      openSheet: function () { self.setState({ sheet: 'compare' }); },
+      // seats
+      seatDateTime: selDate + ' | ' + (cur ? T(cur.t) : ''), seatLocFmt: cur ? curTh.name + ' | ' + cur.fmt : '', seatDateOnly: selDate,
+      seatRows: seatRows, seatHeading: 'Select ' + plural(n, 'seat', 'seats'),
+      seatSub: picked.length ? picked.length + ' of ' + n + ': ' + picked.join(', ') : '0 of ' + n + ' picked',
+      hasNote: hasNote, noteText: hasNote ? s.seatNote.text : '', noteCls: hasNote && s.seatNote.kind === 'warn' ? 'rg-warn' : 'rg-info',
+      types: types, lines: lines, total: usd(ticketTotal),
+      contHelp: remaining > 0 ? (remaining === n ? 'Select ' + plural(n, 'seat', 'seats') + ' to continue' : 'Select ' + plural(remaining, 'more seat', 'more seats') + ' to continue') : 'Seats are held for 8:00 once you continue.',
+      contOff: remaining !== 0, continuePay: function () { self.continuePay(); },
+      saveVisible: A && cmpCount >= 1, saveOff: picked.length === 0, saveSeats: function () { self.saveSeats(); },
+      // compare sheet
+      sheetCompare: A && s.sheet === 'compare', closeSheet: function () { self.setState({ sheet: null }); },
+      cmpCards: cmpCards, cmpEmpty: items.length === 0, cmpOne: items.length === 1, cmpWarn: cmpWarn, cmpWarnText: cmpWarnText,
+      confirmOff: !s.cmpSel, confirmShowing: function () { self.confirmShowing(); },
+      backToTimes: function () { self.go('time'); },
+      // B
+      sumTitle: cur ? cur.fmt + ' - ' + T(cur.t) : '',
+      sumLine: cur ? curTh.name + ' - ' + (adultsOnly ? plural(n, 'adult', 'adults') + ' - ' + usd(price) + ' each' : plural(n, 'ticket', 'tickets') + ' - adult ' + usd(price)) : '',
+      sumCls: s.justSwitched ? 'saved' : '', justSwitched: s.justSwitched,
+      altRows: altRows, altLowest: altLowest,
+      sheetSwitch: !A && s.sheet === 'switch' && !!tgt,
+      swNowTitle: cur ? cur.fmt + ' - ' + T(cur.t) : '', swNowPrice: usd(price), swNowSub: cur ? curTh.name + ' | ' + curTh.mi + ' away' : '',
+      swNewTitle: swNewTitle, swNewPrice: swNewPrice, swNewSub: swNewSub, swDiff: swDiff, swIsLess: swIsLess, swIsMore: swIsMore,
+      swDiffCls: swIsLess ? 'less' : 'more',
+      swNote: (n === 1 ? 'Your ticket stays.' : 'Your ' + n + ' tickets stay.') + (picked.length ? " You'll pick new seats." : ''),
+      doSwitch: function () { self.doSwitch(); }, keepCurrent: function () { self.keepCurrent(); },
+      // pay, food, done
+      payTheater: cur ? curTh.name : '', payShow: cur ? cur.fmt + ' | ' + selDate + ' | ' + T(cur.t) : '', paySeats: 'Seats ' + picked.join(', '),
+      payLines: payLines, payTotal: usd(ticketTotal + foodTotal), holdText: mmss(holdLeft), isExpired: isExpired,
+      pickAgain: function () { self.pickAgain(); },
+      email: s.email, onEmail: function (e) { self.setState({ email: e.target.value }); },
+      voucherOpen: s.voucherOpen, voucherClosed: !s.voucherOpen, voucher: s.voucher, hasVoucherMsg: !!s.voucherMsg, voucherMsg: s.voucherMsg,
+      toggleVoucher: function () { self.setState({ voucherOpen: !s.voucherOpen }); },
+      onVoucher: function (e) { self.setState({ voucher: e.target.value }); },
+      applyVoucher: function () { self.setState({ voucherMsg: s.voucher.trim() ? 'That code is not valid in this prototype.' : 'Enter a code to apply.' }); },
+      openFood: function () { self.openFood(); }, pay: function () { self.pay(); },
+      foodRows: foodRows, foodBtn: draftTotal > 0 ? 'Add to order (' + usd(draftTotal) + ')' : 'Return to Confirm & pay',
+      commitFood: function () { self.commitFood(); },
+      code: s.code, doneEmail: s.email || 'your email', qr: QR, restart: function () { self.restart(); },
+      promoOpen: s.promoOpen, promoLabel: s.promoOpen ? 'Hide details' : 'How to redeem',
+      togglePromo: function () { self.setState({ promoOpen: !s.promoOpen }); },
+      promoToday: function () { self.openMovie({ date: 'today' }); },
+      promoTue: function () { self.openMovie({ date: 'tue' }); },
+      // test controls
+      reset: function () { self.restart(); }, clocks: clocks, presets: presets, expireHold: function () { self.expireHold(); }
+    };
+  }
+}
+
+return Component;
+})(window.__DCLogic);
+var CompB=(function(DCLogic){
+const VARIANT = 'B';
+
+const MOVIE_T = 'The Hunger Games: Sunrise on the Reaping';
+const THEATERS = [
+  { id: 'lj', name: 'Regal La Jolla', short: 'La Jolla', mi: '0.5 mi', d: 0.5 },
+  { id: 'dm', name: 'Regal Del Mar', short: 'Del Mar', mi: '2 mi', d: 2 },
+  { id: 'mm', name: 'Regal Mira Mesa', short: 'Mira Mesa', mi: '6.1 mi', d: 6.1 },
+  { id: 'rb', name: 'Regal Rancho Bernardino', short: 'Rancho Bernardino', mi: '9.4 mi', d: 9.4 }
+];
+const TH = {};
+THEATERS.forEach(function (t) { TH[t.id] = t; });
+// [theater, format, [[minutes after midnight, adult price in cents with fees], ...]]
+const RAW = [
+  ['lj', 'Standard', [[960, 1499], [1180, 1699], [1310, 1449]]],
+  ['lj', 'XD', [[1080, 1999], [1260, 1799]]],
+  ['dm', 'Standard', [[1170, 1649]]],
+  ['dm', 'Dolby', [[1020, 2099], [1200, 2099], [1320, 1899]]],
+  ['mm', 'Standard', [[1305, 1549]]],
+  ['mm', 'Recliner', [[1215, 1799]]],
+  ['rb', 'Standard', [[1185, 1549]]]
+];
+const SHOWS = [];
+const SH = {};
+RAW.forEach(function (r) {
+  r[2].forEach(function (p) {
+    const sh = { sid: r[0] + '-' + r[1] + '-' + p[0], th: r[0], fmt: r[1], t: p[0], p: p[1] };
+    SHOWS.push(sh);
+    SH[sh.sid] = sh;
+  });
+});
+const DATES = [
+  { k: 'today', label: 'Today' }, { k: 'tue', label: 'Tue' }, { k: 'wed', label: 'Wed' },
+  { k: 'thu', label: 'Thu' }, { k: 'fri', label: 'Fri' }, { k: 'sat', label: 'Sat' }, { k: 'sun', label: 'Sun' }
+];
+const MOVIES = [
+  { id: 'hg', name: MOVIE_T, rating: 'PG-13', run: '2h 38m', grad: 'linear-gradient(51.5deg,#FF6900,#FFA300)', real: true },
+  { id: 'mh', name: 'Midnight Harbor', rating: 'PG-13', run: '1h 52m', grad: 'linear-gradient(51.5deg,#8C32FF,#00ACD0)' },
+  { id: 'll', name: 'The Last Lantern', rating: 'PG', run: '1h 41m', grad: 'linear-gradient(51.5deg,#2BB673,#00ACD0)' },
+  { id: 'pm', name: 'Paper Moon Heist', rating: 'R', run: '2h 04m', grad: 'linear-gradient(51.5deg,#F00064,#8C32FF)' },
+  { id: 'rw', name: 'Run Wild', rating: 'PG', run: '1h 36m', grad: 'linear-gradient(51.5deg,#FFA300,#2BB673)' },
+  { id: 'em', name: 'Echoes of Mars', rating: 'PG-13', run: '2h 11m', grad: 'linear-gradient(51.5deg,#00ACD0,#8C32FF)' }
+];
+const FOODS = [
+  { id: 'pop-l', name: 'Large popcorn', p: 949 },
+  { id: 'pop-m', name: 'Medium popcorn', p: 849 },
+  { id: 'drink', name: 'Fountain drink', p: 629 },
+  { id: 'water', name: 'Bottled water', p: 399 },
+  { id: 'candy', name: 'Candy box', p: 499 }
+];
+const ROWS = ['E', 'F', 'G', 'H', 'J'];
+const ACC = ['E7', 'E14'];
+const FORCE_OPEN = ['G8', 'G9', 'G10', 'G11', 'G12', 'G13'];
+// Seats another guest books after you leave this showing and come back (second visit)
+const LATER = { 'lj-Standard-1310': ['G10'] };
+
+const usd = function (c) { return '$' + (c / 100).toFixed(2); };
+const T = function (m) {
+  const h = Math.floor(m / 60), mm = m % 60;
+  return ((h + 11) % 12 + 1) + ':' + (mm < 10 ? '0' : '') + mm + (h >= 12 ? 'pm' : 'am');
+};
+const dlabel = function (k) { const d = DATES.filter(function (x) { return x.k === k; })[0]; return d ? d.label : 'Today'; };
+const keyOf = function (c) { return c.sid + '|' + c.date; };
+const hashS = function (str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  h ^= h >>> 15; h = Math.imul(h, 2246822507); h ^= h >>> 13; h = Math.imul(h, 3266489909); h ^= h >>> 16;
+  return h >>> 0;
+};
+const isTaken = function (sid, seat, visits) {
+  if (LATER[sid] && (visits[sid] || 0) >= 2 && LATER[sid].indexOf(seat) >= 0) return true;
+  if (FORCE_OPEN.indexOf(seat) >= 0) return false;
+  return hashS(sid + seat) % 100 < 26;
+};
+const seatSort = function (a, b) {
+  const ra = ROWS.indexOf(a.charAt(0)), rb = ROWS.indexOf(b.charAt(0));
+  return ra - rb || parseInt(a.slice(1), 10) - parseInt(b.slice(1), 10);
+};
+const showsFor = function (date, nowMin) {
+  return SHOWS.filter(function (x) { return date !== 'today' || x.t >= nowMin; });
+};
+const mmss = function (sec) { const m = Math.floor(sec / 60), s = sec % 60; return m + ':' + (s < 10 ? '0' : '') + s; };
+const plural = function (n, one, many) { return n + ' ' + (n === 1 ? one : many); };
+const QR = (function () {
+  const out = [];
+  for (let r = 0; r < 21; r++) {
+    for (let c = 0; c < 21; c++) {
+      const f = function (r0, c0) {
+        const rr = r - r0, cc = c - c0;
+        if (rr < 0 || rr > 6 || cc < 0 || cc > 6) return null;
+        return rr === 0 || rr === 6 || cc === 0 || cc === 6 || (rr >= 2 && rr <= 4 && cc >= 2 && cc <= 4);
+      };
+      let v = f(0, 0);
+      if (v === null) v = f(0, 14);
+      if (v === null) v = f(14, 0);
+      if (v === null) {
+        if ((r === 7 && c < 8) || (c === 7 && r < 8) || (r === 7 && c > 12) || (c === 13 && r < 8) || (r === 13 && c < 8) || (c === 7 && r > 12)) v = false;
+        else v = ((r * 37 + c * 61 + r * c * 7) % 5) < 2;
+      }
+      out.push({ cls: v ? 'b' : '' });
+    }
+  }
+  return out;
+})();
+
+function initialState() {
+  return {
+    screen: 'home', origin: 'home', movieChosen: false, date: 'today', nowMin: 930,
+    expanded: { lj: true, dm: false, mm: false, rb: false },
+    compareOn: true, cmp: [], cmpSel: null,
+    sel: null, picked: [], adult: 1, child: 0, senior: 0,
+    sheet: null, switchTarget: null, prev: null, justSwitched: false, visits: {}, seatNote: null,
+    payReady: false, holdEnd: null, email: '', voucherOpen: false, voucher: '', voucherMsg: '',
+    food: {}, foodDraft: {}, toast: null, toastAct: null, promoOpen: false, code: 'RC-4827-91'
+  };
+}
+
+// ---------- preset states (used by the jump list and by the flow overview thumbnails)
+const LJ7 = 'lj-Standard-1180', LJ950 = 'lj-Standard-1310', DM730 = 'dm-Standard-1170',
+  MM945 = 'mm-Standard-1305', MM815 = 'mm-Recliner-1215';
+const ci = function (sid, seats) { return { sid: sid, date: 'today', seats: seats || [] }; };
+const bk = function (x) { return Object.assign({ movieChosen: true, origin: 'movies', screen: 'time' }, x || {}); };
+const seated = function (x) {
+  const v = {}; v[LJ7] = 1;
+  return bk(Object.assign({ screen: 'seats', sel: { sid: LJ7, date: 'today' }, adult: 3, picked: ['G9', 'G10', 'G11'], visits: v }, x || {}));
+};
+const PRESETS = {
+  'home': function () { return {}; },
+  'movies': function () { return { screen: 'movies' }; },
+  'time': function () { return bk(); },
+  'time-empty': function () { return bk({ nowMin: 1380 }); },
+  'seats': function () { return seated(); },
+  'seats-partial': function () { return seated({ picked: ['G9', 'G10'] }); },
+  'pay': function () { return seated({ screen: 'pay', payReady: true, holdEnd: Date.now() + 462000 }); },
+  'food': function () { return seated({ screen: 'food', payReady: true, holdEnd: Date.now() + 441000, foodDraft: { 'pop-l': 1, 'drink': 2 } }); },
+  'expired': function () { return seated({ screen: 'pay', payReady: true, holdEnd: Date.now() - 1000 }); },
+  'done': function () { return seated({ screen: 'done', email: 'you@example.com' }); },
+  'promos': function () { return { screen: 'promos' }; },
+  'rewards': function () { return { screen: 'rewards' }; },
+  'a-time-none': function () { return bk({ compareOn: true }); },
+  'a-time-1': function () { return bk({ cmp: [ci(LJ7)] }); },
+  'a-time-3': function () { return bk({ cmp: [ci(LJ7), ci(DM730), ci(LJ950)], expanded: { lj: true, dm: true, mm: true, rb: false } }); },
+  'a-time-off': function () { return bk({ compareOn: false, sel: { sid: LJ7, date: 'today' } }); },
+  'a-sheet-1': function () { return bk({ cmp: [ci(LJ7)], sheet: 'compare' }); },
+  'a-sheet-3': function () { return bk({ cmp: [ci(LJ7), ci(LJ950), ci(MM815)], sheet: 'compare', cmpSel: LJ7 + '|today' }); },
+  'a-sheet-empty': function () { return bk({ cmp: [], sheet: 'compare' }); },
+  'a-save': function () { return seated({ cmp: [ci(LJ7, ['G9', 'G10', 'G11']), ci(LJ950)], sheet: 'compare', cmpSel: LJ7 + '|today' }); },
+  'a-seats': function () { return seated({ cmp: [ci(LJ7), ci(LJ950)] }); },
+  'a-restored': function () {
+    return seated({ cmp: [ci(LJ7, ['G9', 'G10', 'G11']), ci(LJ950)], visits: { 'lj-Standard-1180': 2, 'lj-Standard-1310': 1 }, seatNote: { kind: 'info', text: 'Your saved seats for this showing are selected.' } });
+  },
+  'a-unavail': function () {
+    return seated({
+      sel: { sid: LJ950, date: 'today' }, picked: ['G9', 'G11'], cmp: [ci(LJ7), ci(LJ950, ['G9', 'G11'])], visits: { 'lj-Standard-1310': 2 },
+      seatNote: { kind: 'warn', text: 'Seat G10 was just taken by another guest. Your other saved seats are selected. Pick 1 more.' }
+    });
+  },
+  'b-seats': function () { return seated(); },
+  'b-switch': function () { return seated({ sheet: 'switch', switchTarget: LJ950 }); },
+  'b-switch-theater': function () { return seated({ sheet: 'switch', switchTarget: MM945 }); },
+  'b-keep': function () { return seated({ toast: 'Kept your current showing. Your seats are unchanged.' }); },
+  'b-after': function () {
+    const v = {}; v[LJ950] = 1;
+    return seated({ sel: { sid: LJ950, date: 'today' }, picked: [], prev: { sid: LJ7, date: 'today' }, justSwitched: true, visits: v });
+  }
+};
+const PRESET_LIST = VARIANT === 'A' ? [
+  ['home', '0', 'Home'], ['movies', '0a', 'Pick movie'],
+  ['a-time-none', '1', 'Day & time, Compare ON'], ['a-time-1', '1a', 'One showing added'], ['a-time-3', '1b', 'Three added (max)'], ['a-time-off', '1c', 'Compare OFF'], ['time-empty', '1d', 'No more showings today'],
+  ['a-sheet-3', '2', 'Compare sheet, 3 showings'], ['a-sheet-1', '2a', 'Compare sheet, 1 showing'], ['a-sheet-empty', '2b', 'Compare sheet, empty'], ['a-save', '2c', 'After Save Seats'],
+  ['a-seats', '3', 'Seats, Compare (2)'], ['seats-partial', '3a', 'Seats partly chosen'], ['a-restored', '3b', 'Saved seats found again'], ['a-unavail', '3c', 'Saved seat now taken'],
+  ['pay', '4', 'Confirm & pay'], ['food', '4a', 'Food menu'], ['expired', '4b', 'Seat hold expired'], ['done', '5', 'Confirmation'], ['promos', '6', 'Promos'], ['rewards', '6a', 'Rewards']
+] : [
+  ['home', '0', 'Home'], ['movies', '0a', 'Pick movie'],
+  ['time', '1', 'Day & time'], ['time-empty', '1a', 'No more showings today'],
+  ['b-seats', '2', 'Seats, Other options'], ['seats-partial', '2a', 'Seats partly chosen'],
+  ['b-switch', '3', 'Switch sheet'], ['b-switch-theater', '3a', 'Switch, other theatre'], ['b-keep', '3b', 'Keep current'], ['b-after', '4', 'After switching'],
+  ['pay', '5', 'Confirm & pay'], ['food', '5a', 'Food menu'], ['expired', '5b', 'Seat hold expired'], ['done', '6', 'Confirmation'], ['promos', '7', 'Promos'], ['rewards', '7a', 'Rewards']
+];
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = initialState();
+  }
+  componentDidMount() {
+    this._iv = setInterval(() => {
+      const s = this.state;
+      if ((s.screen === 'pay' || s.screen === 'food') && s.holdEnd) this.forceUpdate();
+    }, 1000);
+  }
+  componentWillUnmount() {
+    clearInterval(this._iv);
+    clearTimeout(this._tt);
+  }
+
+  nTickets(s) { s = s || this.state; return s.adult + s.child + s.senior; }
+  say(msg, act) {
+    clearTimeout(this._tt);
+    this.setState({ toast: msg, toastAct: act || null });
+    this._tt = setTimeout(() => this.setState({ toast: null, toastAct: null }), 4000);
+  }
+  go(screen) {
+    this.setState({ screen: screen, sheet: null, switchTarget: null, toast: null, toastAct: null, justSwitched: false, seatNote: screen === 'seats' ? this.state.seatNote : null });
+  }
+  back() {
+    const s = this.state;
+    if (s.screen === 'time') return this.go(s.origin === 'movies' ? 'movies' : 'home');
+    if (s.screen === 'seats') return this.go('time');
+    if (s.screen === 'pay') return this.go('seats');
+    if (s.screen === 'food') return this.go('pay');
+    return this.go('home');
+  }
+  restart() {
+    clearTimeout(this._tt);
+    this.setState(initialState());
+  }
+  jump(k) {
+    clearTimeout(this._tt);
+    this.setState(Object.assign(initialState(), PRESETS[k]()));
+  }
+  openMovie(extra) {
+    const s = this.state;
+    this.setState(Object.assign({
+      movieChosen: true, origin: s.screen === 'movies' ? 'movies' : (s.screen === 'time' ? s.origin : 'home'),
+      screen: 'time', sheet: null, toast: null, toastAct: null
+    }, extra || {}));
+  }
+  pickMovie(m) {
+    if (m.real) return this.openMovie();
+    this.say('Showtimes for ' + m.name + ' are not part of this prototype. Try ' + MOVIE_T + '.');
+  }
+  tapTime(sid) {
+    const s = this.state;
+    if (VARIANT === 'A' && s.compareOn) this.toggleCmp(sid);
+    else this.pickShowing(sid, s.date);
+  }
+  pickShowing(sid, date) {
+    const s = this.state;
+    const same = s.sel && s.sel.sid === sid && s.sel.date === date;
+    const v = Object.assign({}, s.visits); v[sid] = (v[sid] || 0) + 1;
+    const patch = { sel: { sid: sid, date: date }, screen: 'seats', sheet: null, visits: v, toast: null, toastAct: null, justSwitched: false, seatNote: null };
+    if (!same) Object.assign(patch, { picked: [], prev: null, payReady: false, holdEnd: null });
+    this.setState(patch);
+  }
+  toggleCmp(sid) {
+    const s = this.state;
+    const k = sid + '|' + s.date;
+    const has = s.cmp.some(function (c) { return keyOf(c) === k; });
+    if (has) {
+      this.setState({ cmp: s.cmp.filter(function (c) { return keyOf(c) !== k; }), cmpSel: s.cmpSel === k ? null : s.cmpSel });
+      return;
+    }
+    if (s.cmp.length >= 3) { this.say('Compare up to 3. Remove one to add another.'); return; }
+    this.setState({ cmp: s.cmp.concat([{ sid: sid, date: s.date, seats: [] }]) });
+  }
+  removeCmp(k) {
+    const s = this.state;
+    this.setState({ cmp: s.cmp.filter(function (c) { return keyOf(c) !== k; }), cmpSel: s.cmpSel === k ? null : s.cmpSel });
+  }
+  confirmShowing() {
+    const s = this.state;
+    if (!s.cmpSel) return;
+    const it = s.cmp.filter(function (c) { return keyOf(c) === s.cmpSel; })[0];
+    if (!it) return;
+    if (s.sel && s.sel.sid === it.sid && s.sel.date === it.date) { this.setState({ sheet: null, screen: 'seats' }); return; }
+    const n = this.nTickets();
+    const v = Object.assign({}, s.visits); v[it.sid] = (v[it.sid] || 0) + 1;
+    let seats = it.seats.slice(0, n), note = null, cmp = s.cmp;
+    if (seats.length) {
+      const lost = (LATER[it.sid] && v[it.sid] >= 2) ? seats.filter(function (x) { return LATER[it.sid].indexOf(x) >= 0; }) : [];
+      if (lost.length) {
+        seats = seats.filter(function (x) { return lost.indexOf(x) < 0; });
+        note = { kind: 'warn', text: (lost.length > 1 ? 'Seats ' : 'Seat ') + lost.join(', ') + (lost.length > 1 ? ' were' : ' was') + ' just taken by another guest. Your other saved seats are selected. Pick ' + lost.length + ' more.' };
+        cmp = s.cmp.map(function (c) { return keyOf(c) === s.cmpSel ? Object.assign({}, c, { seats: seats }) : c; });
+      } else {
+        note = { kind: 'info', text: 'Your saved seats for this showing are selected.' };
+      }
+    }
+    this.setState({ sel: { sid: it.sid, date: it.date }, picked: seats, cmp: cmp, visits: v, sheet: null, screen: 'seats', seatNote: note, payReady: false, holdEnd: null, justSwitched: false });
+  }
+  saveSeats() {
+    const s = this.state;
+    if (!s.sel || !s.picked.length) return;
+    const k = keyOf(s.sel);
+    const cmp = s.cmp.slice();
+    const i = cmp.findIndex(function (c) { return keyOf(c) === k; });
+    const seats = s.picked.slice().sort(seatSort);
+    if (i >= 0) cmp[i] = Object.assign({}, cmp[i], { seats: seats });
+    else if (cmp.length < 3) cmp.push({ sid: s.sel.sid, date: s.sel.date, seats: seats });
+    else { this.say('Compare is full. Remove a showing first.'); return; }
+    this.setState({ cmp: cmp, cmpSel: k, sheet: 'compare', seatNote: null });
+  }
+  toggleSeat(label) {
+    const s = this.state;
+    const n = this.nTickets();
+    const p = s.picked.slice();
+    const i = p.indexOf(label);
+    if (i >= 0) { p.splice(i, 1); this.setState({ picked: p, seatNote: null, payReady: false, holdEnd: null }); return; }
+    if (p.length >= n) {
+      this.setState({ seatNote: { kind: 'warn', text: 'You have picked all ' + n + ' seats. Tap a selected seat to swap it, or add a ticket.' } });
+      return;
+    }
+    p.push(label); p.sort(seatSort);
+    this.setState({ picked: p, seatNote: null, payReady: false, holdEnd: null });
+  }
+  stepper(type, d) {
+    const s = this.state;
+    const c = s[type] + d;
+    if (c < 0) return;
+    const tot = this.nTickets() + d;
+    if (tot < 1 || tot > 8) return;
+    const patch = { payReady: false, holdEnd: null, seatNote: null };
+    patch[type] = c;
+    if (s.picked.length > tot) {
+      const p = s.picked.slice(); const removed = p.splice(tot);
+      patch.picked = p;
+      patch.seatNote = { kind: 'info', text: (removed.length > 1 ? 'Seats ' : 'Seat ') + removed.join(', ') + ' removed to match your ' + plural(tot, 'ticket', 'tickets') + '.' };
+    }
+    this.setState(patch);
+  }
+  continuePay() {
+    const s = this.state;
+    if (s.picked.length !== this.nTickets()) return;
+    this.setState({ screen: 'pay', sheet: null, payReady: true, holdEnd: Date.now() + 480000, seatNote: null });
+  }
+  openSwitch(sid) { this.setState({ switchTarget: sid, sheet: 'switch' }); }
+  doSwitch() {
+    const s = this.state;
+    const t = SH[s.switchTarget];
+    if (!t || !s.sel) return;
+    const v = Object.assign({}, s.visits); v[t.sid] = (v[t.sid] || 0) + 1;
+    this.setState({ prev: { sid: s.sel.sid, date: s.sel.date }, sel: { sid: t.sid, date: s.sel.date }, picked: [], sheet: null, switchTarget: null, justSwitched: true, seatNote: null, payReady: false, holdEnd: null, visits: v });
+  }
+  keepCurrent() {
+    this.setState({ sheet: null, switchTarget: null });
+    this.say('Kept your current showing. Your seats are unchanged.');
+  }
+  pickAgain() {
+    this.setState({ screen: 'seats', picked: [], payReady: false, holdEnd: null, seatNote: null, sheet: null });
+  }
+  pay() { this.setState({ screen: 'done', holdEnd: null, sheet: null }); }
+  openFood() { this.setState({ screen: 'food', foodDraft: Object.assign({}, this.state.food) }); }
+  foodStep(id, d) {
+    const dr = Object.assign({}, this.state.foodDraft);
+    dr[id] = Math.max(0, (dr[id] || 0) + d);
+    this.setState({ foodDraft: dr });
+  }
+  commitFood() { this.setState({ screen: 'pay', food: Object.assign({}, this.state.foodDraft) }); }
+  expireHold() {
+    if (this.state.holdEnd) this.setState({ holdEnd: Date.now() - 1 });
+    else this.say('Continue to Confirm & pay first, then the hold can expire.');
+  }
+
+  renderVals() {
+    const s = this.state, self = this, A = VARIANT === 'A';
+    const n = this.nTickets(s);
+    const cur = s.sel ? SH[s.sel.sid] : null;
+    const curTh = cur ? TH[cur.th] : null;
+    const selDate = s.sel ? dlabel(s.sel.date) : 'Today';
+    const now = Date.now();
+    const price = cur ? cur.p : 0;
+    const prices = { adult: price, child: price - 400, senior: price - 300 };
+    const ticketTotal = n ? s.adult * prices.adult + s.child * prices.child + s.senior * prices.senior : 0;
+    const picked = s.picked;
+
+    // ----- progress bar
+    const curStep = { movies: 1, time: 2, seats: 3, pay: 4, food: 4 }[s.screen] || 0;
+    // In Prototype A, opening the compare sheet means choosing showings again, so the bar sits on Day & time
+    const cmpOpen = A && s.sheet === 'compare';
+    const curStepShown = cmpOpen ? 2 : curStep;
+    const reached = Math.max(curStepShown, !s.movieChosen ? 1 : (s.payReady ? 4 : (s.sel ? 3 : 2)));
+    const stepNames = ['Pick movie', 'Day & time', 'Select seats', 'Confirm & pay'];
+    const stepGo = ['movies', 'time', 'seats', 'pay'];
+    const steps = stepNames.map(function (label, i) {
+      const k = i + 1, isCur = k === curStepShown, isDone = !isCur && k < curStepShown, isAhead = !isCur && k > curStepShown && k <= reached;
+      return {
+        n: k, label: label, isDone: isDone, isNum: !isDone, disabled: k > reached,
+        cls: isCur ? 'cur' : (isDone ? 'done' : (isAhead ? 'ahead' : 'future')),
+        ariaCur: isCur ? 'step' : 'false',
+        aria: 'Step ' + k + ' of 4: ' + label + (isCur ? ', current step' : (isDone ? ', completed' : (isAhead ? ', visited' : ', not available yet'))),
+        lcls: k === 1 ? 'none' : (k <= reached ? 'on' : ''), rcls: k === 4 ? 'none' : (k + 1 <= reached ? 'on' : ''),
+        tap: function () { self.go(stepGo[i]); }
+      };
+    });
+
+    // ----- shared lists
+    const movies = MOVIES.map(function (m) {
+      return {
+        title: m.name, meta: m.rating + ' | ' + m.run, grad: m.grad, aria: m.name + ', ' + m.rating + ', ' + m.run,
+        chosen: !!(m.real && s.movieChosen), pick: function () { self.pickMovie(m); }
+      };
+    });
+    const nav = [
+      ['Theatres', 'isTh', function () { self.say('Theatres is not part of this prototype.', 'movies'); }],
+      ['Movies', 'isMov', function () { self.go('movies'); }],
+      ['Rewards', 'isRew', function () { self.go('rewards'); }],
+      ['Promos', 'isPro', function () { self.go('promos'); }],
+      ['More', 'isMore', function () { self.say('More is not part of this prototype.', 'movies'); }]
+    ];
+    const navItems = nav.map(function (x) {
+      const on = (x[0] === 'Movies' && (s.screen === 'movies' || s.screen === 'home')) || (x[0] === 'Rewards' && s.screen === 'rewards') || (x[0] === 'Promos' && s.screen === 'promos');
+      const o = { label: x[0], cls: on ? 'on' : '', ariaCur: on ? 'page' : 'false', go: x[2], isTh: false, isMov: false, isRew: false, isPro: false, isMore: false };
+      o[x[1]] = true;
+      return o;
+    });
+
+    // ----- day & time
+    const vis = showsFor(s.date, s.nowMin);
+    const noToday = s.date === 'today' && vis.length === 0;
+    const cmpFull = A && s.cmp.length >= 3;
+    const inCmp = {};
+    s.cmp.forEach(function (c) { inCmp[keyOf(c)] = true; });
+    const selKey = s.sel ? keyOf(s.sel) : null;
+    const cmpMode = A && s.compareOn;
+    const dates = DATES.map(function (d) {
+      return { label: d.label, on: s.date === d.k, cls: s.date === d.k ? 'on' : '', pick: function () { self.setState({ date: d.k }); } };
+    });
+    const theaters = THEATERS.map(function (t) {
+      const list = vis.filter(function (x) { return x.th === t.id; });
+      const fmts = [];
+      RAW.forEach(function (r) { if (r[0] === t.id && fmts.indexOf(r[1]) < 0) fmts.push(r[1]); });
+      const groups = fmts.map(function (f) {
+        const pills = list.filter(function (x) { return x.fmt === f; }).sort(function (a, b) { return a.t - b.t; }).map(function (x) {
+          const k = x.sid + '|' + s.date;
+          const on = cmpMode ? !!inCmp[k] : selKey === k;
+          const dim = cmpMode && !inCmp[k] && cmpFull;
+          return {
+            time: T(x.t), on: on, cls: 'rg-time' + (on ? ' on' : '') + (dim ? ' dim' : ''),
+            aria: T(x.t) + ' ' + f + ' at ' + t.short + (on ? (cmpMode ? ', added to compare' : ', selected') : ''),
+            tap: function () { self.tapTime(x.sid); }
+          };
+        });
+        return { fmt: f, pills: pills };
+      }).filter(function (g) { return g.pills.length > 0; });
+      const addedCount = list.filter(function (x) { return !!inCmp[x.sid + '|' + s.date]; }).length;
+      const addedHere = addedCount > 0;
+      const expanded = !!s.expanded[t.id];
+      return {
+        name: t.name, dist: t.mi, formatsText: fmts.join(', '), expanded: expanded, collapsed: !expanded,
+        noShows: list.length === 0, groups: groups,
+        toggleAria: (expanded ? 'Collapse ' : 'Expand ') + t.name,
+        toggle: function () { const e = Object.assign({}, s.expanded); e[t.id] = !e[t.id]; self.setState({ expanded: e }); },
+        showCmp: cmpMode, cmpAdded: addedHere, cmpPlus: !addedHere && !cmpFull,
+        cmpLabel: addedHere ? addedCount + ' added' : (cmpFull ? 'Compare up to 3' : 'Compare'),
+        cmpCls: addedHere ? 'added' : (cmpFull ? 'full' : ''),
+        cmpAria: addedHere ? addedCount + ' added to compare at ' + t.short + '. Open compare' : (cmpFull ? 'Compare up to 3. Remove one to add another' : 'Compare showings at ' + t.name),
+        cmpTap: function () {
+          if (addedHere) self.setState({ sheet: 'compare' });
+          else if (cmpFull) self.say('Compare up to 3. Remove one to add another.');
+          else { const e = Object.assign({}, s.expanded); e[t.id] = true; self.setState({ expanded: e }); self.say('Tap a time to add it to Compare.'); }
+        }
+      };
+    });
+
+    // ----- seats and tickets
+    const types = [['adult', 'Adult'], ['child', 'Child'], ['senior', 'Senior']].map(function (x) {
+      const k = x[0], nm = x[1];
+      return {
+        name: nm, price: usd(prices[k]), count: s[k], minusOff: s[k] <= 0 || n <= 1, plusOff: n >= 8,
+        minusAria: 'Remove one ' + nm.toLowerCase() + ' ticket', plusAria: 'Add one ' + nm.toLowerCase() + ' ticket',
+        minus: function () { self.stepper(k, -1); }, plus: function () { self.stepper(k, 1); }
+      };
+    });
+    const lines = types.filter(function (t) { return t.count > 0; }).map(function (t) {
+      return { left: t.count + ' ' + t.name.toLowerCase() + (t.count > 1 ? ' tickets' : ' ticket'), right: t.price + ' x' + t.count };
+    });
+    const payLines = types.filter(function (t) { return t.count > 0; }).map(function (t) {
+      const k = t.name.toLowerCase();
+      return { left: t.count + ' ' + k + (t.count > 1 ? ' tickets' : ' ticket'), right: usd(t.count * prices[k]) };
+    });
+    let foodTotal = 0;
+    FOODS.forEach(function (f) {
+      const q = s.food[f.id] || 0;
+      if (q > 0) { foodTotal += q * f.p; payLines.push({ left: q + ' x ' + f.name, right: usd(q * f.p) }); }
+    });
+    const seatRows = ROWS.map(function (r) {
+      const mk = function (num) {
+        const lab = r + num;
+        const isSel = picked.indexOf(lab) >= 0;
+        const taken = !isSel && !!cur && isTaken(cur.sid, lab, s.visits);
+        const acc = ACC.indexOf(lab) >= 0;
+        return {
+          num: num, taken: taken, sel: isSel, isSel: isSel, isTaken: taken, isAcc: acc && !isSel && !taken, isNum: !isSel && !taken && !acc,
+          cls: (acc ? 'acc ' : '') + (isSel ? 'sel' : (taken ? 'taken' : '')),
+          aria: 'Seat ' + lab + ', ' + (isSel ? 'selected' : (taken ? 'taken' : (acc ? 'accessible, available' : 'available'))),
+          tap: function () { self.toggleSeat(lab); }
+        };
+      };
+      return { row: r, left: [7, 8, 9, 10].map(mk), right: [11, 12, 13, 14].map(mk) };
+    });
+    const remaining = n - picked.length;
+    const hasNote = !!s.seatNote;
+    const cmpCount = s.cmp.length;
+    const cmpBar = A && cmpCount >= 1;
+
+    // ----- compare sheet (A)
+    const items = s.cmp.map(function (c) { return { c: c, sh: SH[c.sid] }; }).sort(function (a, b) { return a.sh.p - b.sh.p || a.sh.t - b.sh.t; });
+    const minP = items.length ? Math.min.apply(null, items.map(function (i) { return i.sh.p; })) : 0;
+    const cmpCards = items.map(function (it) {
+      const c = it.c, sh = it.sh, k = keyOf(c), t = TH[sh.th], isSel = s.cmpSel === k;
+      const tags = [];
+      if (items.length >= 2 && sh.p === minP) tags.push({ text: 'Lowest price', cls: 't-low' });
+      if (sh.fmt === 'Recliner') tags.push({ text: 'Recliner', cls: 't-rec' });
+      if (sh.fmt === 'XD' || sh.fmt === 'Dolby') tags.push({ text: 'Premium', cls: 't-prem' });
+      return {
+        title: sh.fmt + ' | ' + T(sh.t), loc: t.short + ' | ' + t.mi + (c.date !== 'today' ? ' | ' + dlabel(c.date) : ''), price: usd(sh.p), tags: tags,
+        hasSeats: c.seats.length > 0, seatsText: 'Seats saved: ' + c.seats.join(', '),
+        isSel: isSel, cls: isSel ? 'on' : '', selCls: isSel ? 'on' : '', selLabel: isSel ? 'Selected' : 'Select',
+        pick: function () { self.setState({ cmpSel: isSel ? null : k }); },
+        remove: function () { self.removeCmp(k); },
+        removeAria: 'Remove ' + sh.fmt + ' ' + T(sh.t) + ' at ' + t.short + ' from compare'
+      };
+    });
+    let cmpWarn = false, cmpWarnText = '';
+    if (A && s.sheet === 'compare' && s.screen === 'seats' && s.cmpSel && s.sel && s.cmpSel !== keyOf(s.sel) && picked.length > 0) {
+      const curItem = s.cmp.filter(function (c) { return keyOf(c) === keyOf(s.sel); })[0];
+      const saved = curItem ? curItem.seats.join(',') : '';
+      if (picked.join(',') !== saved) {
+        cmpWarn = true;
+        cmpWarnText = 'Switching will clear your unsaved seats (' + picked.join(', ') + '). Close this sheet and tap Save Seats first to keep them.';
+      }
+    }
+
+    // ----- alternatives and switch sheet (B)
+    let altRows = [], altLowest = false;
+    if (!A && cur) {
+      const list = showsFor(s.sel.date, s.nowMin).filter(function (x) { return x.sid !== cur.sid && Math.abs(x.t - cur.t) <= 150; })
+        .map(function (x) { return { sh: x, diff: x.p - cur.p }; });
+      list.sort(function (a, b) { return a.diff - b.diff || TH[a.sh.th].d - TH[b.sh.th].d || a.sh.t - b.sh.t; });
+      let pinned = null;
+      if (s.prev && s.prev.date === s.sel.date) pinned = list.filter(function (x) { return x.sh.sid === s.prev.sid; })[0] || null;
+      const rows = pinned ? [pinned] : [];
+      list.forEach(function (x) { if (rows.length < 3 && x !== pinned) rows.push(x); });
+      altLowest = !list.some(function (x) { return x.diff < 0; });
+      altRows = rows.map(function (x) {
+        const less = x.diff < 0, same = x.diff === 0;
+        const amt = usd(Math.abs(x.diff));
+        return {
+          title: T(x.sh.t) + ' - ' + x.sh.fmt, sub: TH[x.sh.th].short,
+          diff: same ? 'Same price' : (amt + (less ? ' less' : ' more')), cls: less ? 'less' : 'more', isLess: less, isMore: !less,
+          aria: 'Switch to ' + T(x.sh.t) + ' ' + x.sh.fmt + ' at ' + TH[x.sh.th].short + ', ' + (same ? 'same price' : amt + (less ? ' less' : ' more')),
+          open: function () { self.openSwitch(x.sh.sid); }
+        };
+      });
+    }
+    const tgt = s.switchTarget ? SH[s.switchTarget] : null;
+    let swNewTitle = '', swNewPrice = '', swNewSub = '', swDiff = '', swIsLess = false, swIsMore = false;
+    if (tgt && cur) {
+      const d = tgt.p - cur.p;
+      swNewTitle = tgt.fmt + ' - ' + T(tgt.t); swNewPrice = usd(tgt.p); swNewSub = TH[tgt.th].name + ' | ' + TH[tgt.th].mi + ' away';
+      swIsLess = d < 0; swIsMore = d > 0;
+      swDiff = d === 0 ? 'Same price' : (usd(Math.abs(d) * n) + (d < 0 ? ' less' : ' more') + ' for ' + (s.adult === n ? plural(n, 'adult', 'adults') : plural(n, 'ticket', 'tickets')));
+    }
+    const adultsOnly = s.adult === n;
+
+    // ----- toast, hold, expiry
+    const holdLeft = s.holdEnd ? Math.max(0, Math.ceil((s.holdEnd - now) / 1000)) : 480;
+    const isExpired = (s.screen === 'pay' || s.screen === 'food') && s.holdEnd !== null && now >= s.holdEnd;
+    const draftTotal = FOODS.reduce(function (t, f) { return t + (s.foodDraft[f.id] || 0) * f.p; }, 0);
+    const foodRows = FOODS.map(function (f) {
+      const q = s.foodDraft[f.id] || 0;
+      return {
+        name: f.name, price: usd(f.p), qty: q, minusOff: q <= 0,
+        minusAria: 'Remove one ' + f.name.toLowerCase(), plusAria: 'Add one ' + f.name.toLowerCase(),
+        minus: function () { self.foodStep(f.id, -1); }, plus: function () { self.foodStep(f.id, 1); }
+      };
+    });
+    const clocks = [['3:30 pm', 930], ['8:30 pm', 1230], ['11:00 pm', 1380]].map(function (c) {
+      return { label: c[0], on: s.nowMin === c[1], cls: s.nowMin === c[1] ? 'on' : '', go: function () { self.setState({ nowMin: c[1] }); } };
+    });
+    const presets = PRESET_LIST.map(function (p) { return { id: VARIANT + p[1], label: p[2], go: function () { self.jump(p[0]); } }; });
+
+    return {
+      showControls: this.props.showControls !== false,
+      // chrome
+      hasToast: !!s.toast, toastText: s.toast || '', hasToastAct: !!s.toastAct, toastActLabel: 'Browse movies',
+      toastActGo: function () { self.go('movies'); },
+      showProgress: s.movieChosen && curStepShown > 0, steps: steps, progCls: cmpOpen ? 'over' : '',
+      isHome: s.screen === 'home', isMovies: s.screen === 'movies', isTime: s.screen === 'time', isSeats: s.screen === 'seats',
+      isPay: s.screen === 'pay', isFood: s.screen === 'food', isDone: s.screen === 'done', isPromos: s.screen === 'promos', isRewards: s.screen === 'rewards',
+      back: function () { self.back(); },
+      movies: movies, navItems: navItems,
+      signIn: function () { self.say('Sign in is not part of this prototype. Continue as a guest.'); },
+      signInRewards: function () { self.say('Sign in is not part of this prototype. Continue as a guest.'); },
+      goPromos: function () { self.go('promos'); },
+      goRewards: function () { self.go('rewards'); },
+      goPromosFromRewards: function () { self.go('promos'); },
+      // day & time
+      movieTitle: MOVIE_T, movieMeta: 'PG-13 | 2h 38m', dateLabel: dlabel(s.date), dates: dates, theaters: theaters,
+      noToday: noToday, nextDateLabel: 'Tue', showNext: function () { self.setState({ date: 'tue' }); },
+      compareOn: s.compareOn, compareLabel: 'Compare mode: ' + (s.compareOn ? 'ON' : 'OFF'), toggleCls: s.compareOn ? 'on' : '',
+      toggleCompare: function () { self.setState({ compareOn: !s.compareOn }); },
+      cmpBar: cmpBar, cmpCount: cmpCount, cmpBarAria: 'Open compare, ' + plural(cmpCount, 'showing', 'showings') + ' added',
+      openSheet: function () { self.setState({ sheet: 'compare' }); },
+      // seats
+      seatDateTime: selDate + ' | ' + (cur ? T(cur.t) : ''), seatLocFmt: cur ? curTh.name + ' | ' + cur.fmt : '', seatDateOnly: selDate,
+      seatRows: seatRows, seatHeading: 'Select ' + plural(n, 'seat', 'seats'),
+      seatSub: picked.length ? picked.length + ' of ' + n + ': ' + picked.join(', ') : '0 of ' + n + ' picked',
+      hasNote: hasNote, noteText: hasNote ? s.seatNote.text : '', noteCls: hasNote && s.seatNote.kind === 'warn' ? 'rg-warn' : 'rg-info',
+      types: types, lines: lines, total: usd(ticketTotal),
+      contHelp: remaining > 0 ? (remaining === n ? 'Select ' + plural(n, 'seat', 'seats') + ' to continue' : 'Select ' + plural(remaining, 'more seat', 'more seats') + ' to continue') : 'Seats are held for 8:00 once you continue.',
+      contOff: remaining !== 0, continuePay: function () { self.continuePay(); },
+      saveVisible: A && cmpCount >= 1, saveOff: picked.length === 0, saveSeats: function () { self.saveSeats(); },
+      // compare sheet
+      sheetCompare: A && s.sheet === 'compare', closeSheet: function () { self.setState({ sheet: null }); },
+      cmpCards: cmpCards, cmpEmpty: items.length === 0, cmpOne: items.length === 1, cmpWarn: cmpWarn, cmpWarnText: cmpWarnText,
+      confirmOff: !s.cmpSel, confirmShowing: function () { self.confirmShowing(); },
+      backToTimes: function () { self.go('time'); },
+      // B
+      sumTitle: cur ? cur.fmt + ' - ' + T(cur.t) : '',
+      sumLine: cur ? curTh.name + ' - ' + (adultsOnly ? plural(n, 'adult', 'adults') + ' - ' + usd(price) + ' each' : plural(n, 'ticket', 'tickets') + ' - adult ' + usd(price)) : '',
+      sumCls: s.justSwitched ? 'saved' : '', justSwitched: s.justSwitched,
+      altRows: altRows, altLowest: altLowest,
+      sheetSwitch: !A && s.sheet === 'switch' && !!tgt,
+      swNowTitle: cur ? cur.fmt + ' - ' + T(cur.t) : '', swNowPrice: usd(price), swNowSub: cur ? curTh.name + ' | ' + curTh.mi + ' away' : '',
+      swNewTitle: swNewTitle, swNewPrice: swNewPrice, swNewSub: swNewSub, swDiff: swDiff, swIsLess: swIsLess, swIsMore: swIsMore,
+      swDiffCls: swIsLess ? 'less' : 'more',
+      swNote: (n === 1 ? 'Your ticket stays.' : 'Your ' + n + ' tickets stay.') + (picked.length ? " You'll pick new seats." : ''),
+      doSwitch: function () { self.doSwitch(); }, keepCurrent: function () { self.keepCurrent(); },
+      // pay, food, done
+      payTheater: cur ? curTh.name : '', payShow: cur ? cur.fmt + ' | ' + selDate + ' | ' + T(cur.t) : '', paySeats: 'Seats ' + picked.join(', '),
+      payLines: payLines, payTotal: usd(ticketTotal + foodTotal), holdText: mmss(holdLeft), isExpired: isExpired,
+      pickAgain: function () { self.pickAgain(); },
+      email: s.email, onEmail: function (e) { self.setState({ email: e.target.value }); },
+      voucherOpen: s.voucherOpen, voucherClosed: !s.voucherOpen, voucher: s.voucher, hasVoucherMsg: !!s.voucherMsg, voucherMsg: s.voucherMsg,
+      toggleVoucher: function () { self.setState({ voucherOpen: !s.voucherOpen }); },
+      onVoucher: function (e) { self.setState({ voucher: e.target.value }); },
+      applyVoucher: function () { self.setState({ voucherMsg: s.voucher.trim() ? 'That code is not valid in this prototype.' : 'Enter a code to apply.' }); },
+      openFood: function () { self.openFood(); }, pay: function () { self.pay(); },
+      foodRows: foodRows, foodBtn: draftTotal > 0 ? 'Add to order (' + usd(draftTotal) + ')' : 'Return to Confirm & pay',
+      commitFood: function () { self.commitFood(); },
+      code: s.code, doneEmail: s.email || 'your email', qr: QR, restart: function () { self.restart(); },
+      promoOpen: s.promoOpen, promoLabel: s.promoOpen ? 'Hide details' : 'How to redeem',
+      togglePromo: function () { self.setState({ promoOpen: !s.promoOpen }); },
+      promoToday: function () { self.openMovie({ date: 'today' }); },
+      promoTue: function () { self.openMovie({ date: 'tue' }); },
+      // test controls
+      reset: function () { self.restart(); }, clocks: clocks, presets: presets, expireHold: function () { self.expireHold(); }
+    };
+  }
+}
+
+return Component;
+})(window.__DCLogic);
+</script>
+<script>
+
+(function(){
+  var A=window.__mount(CompA,'tplA',document.getElementById('mountA'));
+  var B=window.__mount(CompB,'tplB',document.getElementById('mountB'));
+  var boxes={a:document.getElementById('boxA'),b:document.getElementById('boxB')};
+  var btn={a:document.getElementById('bA'),b:document.getElementById('bB')};
+  var hints={a:'Compare mode is on. Tap showtimes to add them, then open Compare at the bottom. Use the switch at the top right to turn it off.',
+             b:'Pick a time and your seats. Use Other options under the booking summary to switch to a cheaper showing.'};
+  var cur='a';
+  function show(k){
+    cur=k;
+    for(var x in boxes){ boxes[x].hidden = x!==k; btn[x].setAttribute('aria-pressed', x===k ? 'true' : 'false'); }
+    document.getElementById('hint').textContent=hints[k]+' Suggested path: The Hunger Games, La Jolla, Standard 7:40pm, 3 adults.';
+    fit();
+  }
+  function fit(){
+    var hdr=document.getElementById('top').offsetHeight;
+    var s=Math.min(1,window.innerWidth/450,(window.innerHeight-hdr-8)/900);
+    s=Math.max(.35,s);
+    for(var x in boxes){
+      boxes[x].style.width=(450*s)+'px'; boxes[x].style.height=(900*s)+'px';
+      boxes[x].firstElementChild.style.transform='scale('+s+')';
+    }
+  }
+  function route(){
+    var h=(location.hash||'').replace('#','');
+    var only=/-only$/.test(h);
+    var k=h.charAt(0)==='b'?'b':'a';
+    document.getElementById('sw').hidden=only;
+    show(k);
+  }
+  btn.a.onclick=function(){ try{location.hash='a';}catch(e){} show('a'); };
+  btn.b.onclick=function(){ try{location.hash='b';}catch(e){} show('b'); };
+  window.addEventListener('hashchange',route);
+  window.addEventListener('resize',fit);
+  route();
+})();
+
+</script>
+</body>
+</html>
